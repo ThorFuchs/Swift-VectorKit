@@ -34,9 +34,11 @@ link() { # name, archives...
 
 link naive "$out/libalpha.a" "$out/libbeta.a" || naive_failed=1
 
-arch=$(echo "$clang_target" | cut -d- -f1)
 for crate in alpha beta; do
-  xcrun ld -r -arch "$arch" -exported_symbols_list "$crate.exports" -all_load "$out/lib$crate.a" -o "$out/$crate-hidden.o" 2> "$out/$crate-ld.log" || { cat "$out/$crate-ld.log"; exit 1; }
+  # A relocatable link through the clang driver, which passes the platform version to ld.
+  xcrun clang -target "$clang_target" -isysroot "$sysroot" -r -nostdlib \
+    -Wl,-exported_symbols_list,"$crate.exports" -Wl,-all_load "$out/lib$crate.a" \
+    -o "$out/$crate-hidden.o" 2> "$out/$crate-ld.log" || { cat "$out/$crate-ld.log"; exit 1; }
   xcrun libtool -static -o "$out/lib$crate-hidden.a" "$out/$crate-hidden.o" 2>/dev/null
   echo "lib$crate-hidden.a exports: $(nm -gU "$out/lib$crate-hidden.a" | awk 'NF==3{print $3}' | tr '\n' ' ')"
 done
