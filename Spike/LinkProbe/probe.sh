@@ -43,4 +43,4 @@ for crate in alpha beta; do
   echo "lib$crate-hidden.a exports: $(nm -gU "$out/lib$crate-hidden.a" | awk 'NF==3{print $3}' | tr '\n' ' ')"
 done
 link hidden "$out/libalpha-hidden.a" "$out/libbeta-hidden.a"
-echo "naive link: ${naive_failed:+failed}${naive_failed:-succeeded}"
+if [ -n "${naive_failed:-}" ]; then echo "naive link: failed"; else echo "naive link: succeeded"; fi
