@@ -33,6 +33,10 @@ license gate; see the [workflow](.github/workflows/ci.yml).
   public API and on DocC warnings.
 - Dependency updates must keep every license permissive; regenerate the
   inventory and review it.
+- Adopt a dependency version only after it has been public for two weeks.
+  `Scripts/check-dependency-age.py` checks `Rust/Cargo.lock` in CI, and
+  Dependabot waits as long. usvg, resvg, krilla and krilla-svg are updated
+  together by hand, because usvg must match the version krilla-svg uses.
 - Add an entry to [CHANGELOG.md](CHANGELOG.md).
 
 ## Licensing and conduct
