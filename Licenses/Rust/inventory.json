@@ -427,6 +427,10 @@
    {
     "file": "LICENSE_MIT",
     "sha256": "9d1eb142840c7acfd5511b4dd298cece3f0053f5809228906445cd8a3365592f"
+   },
+   {
+    "file": "NOTICE.md",
+    "sha256": "7aa87a70e18c9c160b5a14e24b46a8e407858b21fed635920c701657b4bd7976"
    }
   ],
   "version": "0.8.2"
@@ -443,6 +447,10 @@
    {
     "file": "LICENSE_MIT",
     "sha256": "9d1eb142840c7acfd5511b4dd298cece3f0053f5809228906445cd8a3365592f"
+   },
+   {
+    "file": "NOTICE.md",
+    "sha256": "7aa87a70e18c9c160b5a14e24b46a8e407858b21fed635920c701657b4bd7976"
    }
   ],
   "version": "0.8.1"

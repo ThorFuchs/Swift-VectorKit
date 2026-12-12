@@ -12,3 +12,7 @@
   access for images.
 - Rust bridge (usvg 0.47, krilla 0.8, resvg 0.47) prelinked to export only its
   C API.
+- The bridge ships as a release asset (`bridge-v…`) referenced by URL and
+  checksum; a local build in `Artifacts/` takes precedence. The asset contains
+  the license inventory of the 80 linked crates, krilla's upstream notices and
+  source, and the Rust standard library's licenses.

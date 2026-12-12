@@ -58,8 +58,12 @@ jobs:
           rustup target add aarch64-apple-darwin aarch64-apple-ios-sim
       - name: Build the XCFramework
         run: Scripts/build-xcframework.sh aarch64-apple-darwin aarch64-apple-ios-sim
+      - name: Build and validate DocC
+        run: Scripts/build-docc.sh "$RUNNER_TEMP/vectorkit-docc-build" "$RUNNER_TEMP/VectorKit.doccarchive"
       - name: Test macOS
         run: VECTORKIT_TEST_OUTPUT="$RUNNER_TEMP/renderings" swift test
+      - name: Test macOS release build
+        run: swift test -c release
       - name: Keep the renderings for review
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

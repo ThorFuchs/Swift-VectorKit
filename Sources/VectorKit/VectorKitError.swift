@@ -15,6 +15,7 @@ public enum VectorKitError: Error, Sendable, Equatable, CustomStringConvertible 
     /// The renderer failed unexpectedly.
     case renderer(String)
 
+    /// A description of the error for logs and diagnostics.
     public var description: String {
         switch self {
         case .invalidSVG(let message): "Invalid SVG: \(message)"

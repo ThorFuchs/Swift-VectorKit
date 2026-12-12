@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TARGETS = ["aarch64-apple-darwin", "x86_64-apple-darwin", "aarch64-apple-ios", "aarch64-apple-ios-sim", "x86_64-apple-ios"]
 ALLOWED = {"MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Zlib", "0BSD", "Unlicense", "BSL-1.0", "Unicode-3.0"}
+# Crates whose published archives omit their license files: use the captured upstream files.
 OVERRIDES = {"krilla": "krilla", "krilla-svg": "krilla"}
 LICENSE_FILE = re.compile(r"^(LICEN[CS]E|COPYING|NOTICE|UNLICENSE|COPYRIGHT)", re.IGNORECASE)
 
@@ -89,14 +90,34 @@ def shipped_packages() -> list:
 
 def license_files(package: dict) -> list:
     if package["name"] in OVERRIDES:
-        directory = ROOT / "Licenses" / "overrides" / OVERRIDES[package["name"]]
+        directory = ROOT / "Licenses" / "Upstream" / OVERRIDES[package["name"]]
     else:
         directory = Path(package["manifest_path"]).parent
     return sorted(f for f in directory.iterdir() if f.is_file() and LICENSE_FILE.match(f.name))
 
 
-def generate(output: Path) -> list:
+def verify_evidence() -> list:
+    """The captured upstream files and the krilla source archive must match their records."""
     problems = []
+    licenses = ROOT / "Licenses"
+    for name, record in json.loads((licenses / "Upstream" / "manifest.json").read_text()).items():
+        path = licenses / name
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != record["sha256"]:
+            problems.append(f"{name} doesn't match Licenses/Upstream/manifest.json")
+    lock = (ROOT / "Rust" / "Cargo.lock").read_text()
+    match = re.search(r'name = "krilla"\nversion = "([^"]+)"\nsource = "[^"]+"\nchecksum = "([0-9a-f]{64})"', lock)
+    if not match:
+        problems.append("krilla isn't in Rust/Cargo.lock")
+    else:
+        version, checksum = match.groups()
+        archive = licenses / "Source" / "krilla" / f"krilla-{version}.crate"
+        if not archive.is_file() or hashlib.sha256(archive.read_bytes()).hexdigest() != checksum:
+            problems.append(f"Licenses/Source/krilla doesn't contain the krilla {version} archive from Rust/Cargo.lock")
+    return problems
+
+
+def generate(output: Path) -> list:
+    problems = verify_evidence()
     texts = output / "Rust" / "texts"
     texts.mkdir(parents=True)
     inventory = []

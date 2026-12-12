@@ -13,7 +13,7 @@ sh Scripts/build-xcframework.sh
 framework=Artifacts/CVectorKitBridge.xcframework
 mkdir -p "$framework/Licenses"
 cp LICENSE THIRD-PARTY.md "$framework/Licenses/"
-cp -R Licenses/Rust "$framework/Licenses/Rust"
+cp -R Licenses/. "$framework/Licenses/"
 # Fixed timestamps and sorted entries make the archive depend only on its content.
 find "$framework" -exec touch -h -t 202601010000 {} +
 asset=Artifacts/CVectorKitBridge.xcframework.zip
