@@ -7,7 +7,8 @@ import PackageDescription
 // need, for example `Scripts/build-xcframework.sh aarch64-apple-darwin`.
 let package = Package(
     name: "Swift-VectorKit",
-    platforms: [.macOS(.v14), .iOS(.v17), .visionOS(.v1)],
+    // visionOS needs Rust's standard library built from source (a tier 3 target); not yet included.
+    platforms: [.macOS(.v14), .iOS(.v17)],
     products: [
         .library(name: "VectorKit", targets: ["VectorKit"]),
     ],

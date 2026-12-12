@@ -4,7 +4,9 @@
 # Usage: Scripts/build-xcframework.sh [rust-target ...]   (default: every supported target)
 set -eu
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
-targets=${*:-"aarch64-apple-darwin x86_64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios aarch64-apple-visionos aarch64-apple-visionos-sim"}
+# visionOS (aarch64-apple-visionos, -sim) is a tier 3 Rust target without a prebuilt standard
+# library; build-artifact.sh accepts it for a toolchain with build-std, but it isn't a default.
+targets=${*:-"aarch64-apple-darwin x86_64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios"}
 for target in $targets; do
   sh "$root/Scripts/build-artifact.sh" "$target"
 done

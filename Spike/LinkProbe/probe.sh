@@ -15,7 +15,7 @@ for crate in alpha beta; do
   cp "$crate/target/$rust_target/release/lib$crate.a" "$out/lib$crate.a"
 done
 echo "## $rust_target"
-ls -l "$out"/*.a | awk '{print $5, $NF}'
+for archive in "$out"/*.a; do echo "$(wc -c < "$archive" | tr -d ' ') $archive"; done
 echo "Global symbols defined by both archives (sample):"
 nm -gU "$out/libalpha.a" 2>/dev/null | awk 'NF==3{print $3}' | sort -u > "$out/alpha.syms"
 nm -gU "$out/libbeta.a" 2>/dev/null | awk 'NF==3{print $3}' | sort -u > "$out/beta.syms"
@@ -26,7 +26,9 @@ link() { # name, archives...
   name=$1; shift
   if xcrun clang -target "$clang_target" -isysroot "$sysroot" -o "$out/$name" main.c "$@" > "$out/$name.log" 2>&1; then
     echo "$name: linked"
-    if [ -n "$run" ]; then "$out/$name" 2>/dev/null && echo "$name: ran correctly" || { echo "$name: WRONG RESULT"; return 1; }; fi
+    if [ -n "$run" ]; then
+      if "$out/$name" 2>/dev/null; then echo "$name: ran correctly"; else echo "$name: WRONG RESULT"; return 1; fi
+    fi
   else
     echo "$name: LINK FAILED"; grep -m3 -i "duplicate\|error" "$out/$name.log" || true; return 1
   fi
