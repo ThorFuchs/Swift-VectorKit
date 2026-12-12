@@ -1,0 +1,102 @@
+<svg id="chart" width="600" height="400" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" baseProfile="full" viewBox="0 0 600 400">
+<rect width="600" height="400" x="0" y="0" fill="none"></rect>
+<path d="M193.9 306.1A150 150 0 1 1 406.1 306.1L399 299A140 140 0 1 0 201 299Z" fill="#e8ebf0" class="chart-1"></path>
+<path d="M208.1 291.9L215.1 284.9" fill="none" pointer-events="visible" stroke="#54555a" stroke-width="3" class="chart-1"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" x="218.68272016354706" y="281.31727983645294" fill="#54555a">0</text>
+<path d="M208.1 291.9L212.3 287.7" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M199.8 282.9L204.5 279" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M192.5 273.1L197.4 269.7" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M186.1 262.6L191.3 259.7" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M180.7 251.6L186.2 249.2" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M176.4 240.2L182.1 238.3" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M176.4 240.2L185.9 237.1" fill="none" pointer-events="visible" stroke="#54555a" stroke-width="3" class="chart-1"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" x="190.62850062605736" y="235.53695435311903" fill="#54555a">10</text>
+<path d="M176.4 240.2L182.1 238.3" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M173.1 228.4L179 227" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M171 216.3L177 215.5" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M170.1 204.1L176.1 203.9" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M170.3 191.8L176.2 192.2" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M171.6 179.7L177.5 180.6" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M171.6 179.7L181.5 181.2" fill="none" pointer-events="visible" stroke="#54555a" stroke-width="3" class="chart-1"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" x="186.41584083155914" y="182.01003652037357" fill="#54555a">20</text>
+<path d="M171.6 179.7L177.5 180.6" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M174.1 167.7L179.9 169.2" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M177.7 156L183.3 158" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M182.4 144.6L187.8 147.2" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M188.1 133.8L193.3 136.9" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M194.8 123.6L199.7 127.1" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M194.8 123.6L202.9 129.5" fill="none" pointer-events="visible" stroke="#54555a" stroke-width="3" class="chart-1"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" x="206.96304564688094" y="132.4046959863657" fill="#54555a">30</text>
+<path d="M194.8 123.6L199.7 127.1" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M202.5 114L207 118" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M211 105.2L215.1 109.6" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M220.3 97.3L224 102" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M230.3 90.2L233.6 95.3" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M241 84.2L243.7 89.5" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M241 84.2L245.5 93.1" fill="none" pointer-events="visible" stroke="#54555a" stroke-width="3" class="chart-1"></path>
+<text dominant-baseline="central" text-anchor="start" style="font-size:12px;font-family:sans-serif;" x="247.791092529952" y="101.03424971833776" fill="#54555a">40</text>
+<path d="M241 84.2L243.7 89.5" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M252.1 79.1L254.4 84.7" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M263.7 75.2L265.4 80.9" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M275.6 72.3L276.8 78.2" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M287.8 70.6L288.3 76.6" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M300 70L300 76" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M300 70L300 80" fill="none" pointer-events="visible" stroke="#54555a" stroke-width="3" class="chart-1"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:12px;font-family:sans-serif;" x="300.00000000000006" y="88.5" fill="#54555a">50</text>
+<path d="M300 70L300 76" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M312.2 70.6L311.7 76.6" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M324.4 72.3L323.2 78.2" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M336.3 75.2L334.6 80.9" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M347.9 79.1L345.6 84.7" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M359 84.2L356.3 89.5" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M359 84.2L354.5 93.1" fill="none" pointer-events="visible" stroke="#54555a" stroke-width="3" class="chart-1"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" x="352.20890747004813" y="101.03424971833782" fill="#54555a">60</text>
+<path d="M359 84.2L356.3 89.5" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M369.7 90.2L366.4 95.3" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M379.7 97.3L376 102" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M389 105.2L384.9 109.6" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M397.5 114L393 118" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M405.2 123.6L400.3 127.1" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M405.2 123.6L397.1 129.5" fill="none" pointer-events="visible" stroke="#54555a" stroke-width="3" class="chart-1"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" x="393.03695435311926" y="132.404695986366" fill="#54555a">70</text>
+<path d="M405.2 123.6L400.3 127.1" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M411.9 133.8L406.7 136.9" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M417.6 144.6L412.2 147.2" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M422.3 156L416.7 158" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M425.9 167.7L420.1 169.2" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M428.4 179.7L422.5 180.6" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M428.4 179.7L418.5 181.2" fill="none" pointer-events="visible" stroke="#54555a" stroke-width="3" class="chart-1"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" x="413.5841591684409" y="182.01003652037411" fill="#54555a">80</text>
+<path d="M428.4 179.7L422.5 180.6" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M429.7 191.8L423.8 192.2" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M429.9 204.1L423.9 203.9" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M429 216.3L423 215.5" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M426.9 228.4L421 227" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M423.6 240.2L417.9 238.3" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M423.6 240.2L414.1 237.1" fill="none" pointer-events="visible" stroke="#54555a" stroke-width="3" class="chart-1"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" x="409.37149937394236" y="235.5369543531198" fill="#54555a">90</text>
+<path d="M423.6 240.2L417.9 238.3" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M419.3 251.6L413.8 249.2" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M413.9 262.6L408.7 259.7" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M407.5 273.1L402.6 269.7" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M400.2 282.9L395.5 279" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M391.9 291.9L387.7 287.7" fill="none" pointer-events="visible" stroke="#6d6e73" class="chart-1"></path>
+<path d="M391.9 291.9L384.9 284.9" fill="none" pointer-events="visible" stroke="#54555a" stroke-width="3" class="chart-1"></path>
+<text dominant-baseline="central" text-anchor="end" style="font-size:12px;font-family:sans-serif;" x="381.3172798364522" y="281.31727983645374" fill="#54555a">100</text>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:16px;font-family:sans-serif;" x="300" y="230" fill="#54555a">Score</text>
+<path d="M240 240l120 0l0 40l-120 0Z" fill="rgb(0,0,0)" fill-opacity="0" class="chart-1"></path>
+<text dominant-baseline="central" text-anchor="middle" style="font-size:30px;font-family:sans-serif;font-weight:bold;" x="300" y="260" fill="#3c3c41">62</text>
+<path d="M0 12L-6 0L0 -90L6 0L0 12" transform="matrix(0.844,0.536,-0.536,0.844,300,200)" fill="#5070dd" ecmeta_series_index="0" ecmeta_data_index="0" ecmeta_ssr_type="chart" class="chart-2"></path>
+<style ><![CDATA[
+.chart-1:hover {
+pointer-events:none;
+}
+.chart-2:hover {
+cursor:pointer;
+fill:rgba(88,123,243,1);
+}
+
+]]>
+
+</style>
+</svg>

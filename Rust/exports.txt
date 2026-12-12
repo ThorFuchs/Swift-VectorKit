@@ -1,0 +1,17 @@
+_vk_font_builder_create
+_vk_font_builder_add_file
+_vk_font_builder_add_data
+_vk_font_builder_set_generic
+_vk_font_builder_finish
+_vk_font_builder_free
+_vk_font_set_face_count
+_vk_font_set_free
+_vk_render
+_vk_result_status
+_vk_result_data
+_vk_result_length
+_vk_result_message
+_vk_result_message_length
+_vk_result_size
+_vk_result_pixel_size
+_vk_result_free
