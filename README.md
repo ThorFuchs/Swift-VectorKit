@@ -55,7 +55,23 @@ Supported platforms: macOS 14 and iOS 17 or later. visionOS is a tier 3 Rust
 target without a prebuilt standard library; supporting it needs a pinned
 nightly toolchain with `build-std`, which is an open decision.
 
+## Releasing the bridge
+
+Apps resolve the bridge as a release asset; `Package.swift` names the release
+and its checksum, and a local build in `Artifacts/` takes precedence.
+
+1. Create the GitHub release (for example `bridge-v0.1.0`).
+2. Run the **Release bridge** workflow with that release name. It builds every
+   Apple target, tests the asset, uploads it, and prints the checksum.
+3. Run `Scripts/set-bridge-release.py bridge-v0.1.0 <checksum>` and commit.
+
+`Scripts/make-release-asset.sh` builds the same asset locally.
+
 ## License
 
-Apache License 2.0. The Rust dependencies are MIT, Apache-2.0 or similarly
-permissive; a full third-party license inventory ships with the first release.
+Apache License 2.0. The Rust bridge links 80 crates under MIT, Apache-2.0, BSD,
+Zlib, ISC, Unicode-3.0 and similar permissive licenses; see
+[THIRD-PARTY.md](THIRD-PARTY.md) and the texts in [`Licenses/Rust`](Licenses/Rust),
+which also ship inside the XCFramework. CI fails if a dependency's license
+isn't allowed or the inventory is out of date
+(`Scripts/license-inventory.py --write` regenerates it).

@@ -28,6 +28,12 @@ jobs:
         run: cargo test --manifest-path Rust/Cargo.toml --locked --release
       - name: Lint the bridge
         run: cargo clippy --manifest-path Rust/Cargo.toml --locked --release -- -D warnings
+      - name: Check the license inventory
+        run: |
+          cargo fetch --manifest-path Rust/Cargo.toml --locked
+          PYTHONDONTWRITEBYTECODE=1 python3 Scripts/license-inventory.py --check
+      - name: Check Python scripts
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile Scripts/*.py
       - name: Check shell scripts
         run: shellcheck Scripts/*.sh Spike/LinkProbe/probe.sh
       - name: Check the flattener script

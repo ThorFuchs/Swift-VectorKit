@@ -1,0 +1,1266 @@
+[
+ {
+  "license": "0BSD OR MIT OR Apache-2.0",
+  "name": "adler2",
+  "repository": "https://github.com/oyvindln/adler2",
+  "texts": [
+   {
+    "file": "LICENSE-0BSD",
+    "sha256": "861399f8c21c042b110517e76dc6b63a2b334276c8cf17412fc3c8908ca8dc17"
+   },
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "8ada45cd9f843acf64e4722ae262c622a2b3b3007c7310ef36ac1061a30f6adb"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+   }
+  ],
+  "version": "2.0.1"
+ },
+ {
+  "license": "BSD-2-Clause",
+  "name": "arrayref",
+  "repository": "https://github.com/droundy/arrayref",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "1bc7e6f475b3ec99b7e2643411950ae2368c250dd4c5c325f80f9811362a94a1"
+   }
+  ],
+  "version": "0.3.9"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "arrayvec",
+  "repository": "https://github.com/bluss/arrayvec",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "4da95ec4ecb65b738d470b7d762894ad9c97da93e6cbfb18b570fc2c96f4b871"
+   }
+  ],
+  "version": "0.7.9"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "base64",
+  "repository": "https://github.com/marshallpierce/rust-base64",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "0dd882e53de11566d50f8e8e2d5a651bcf3fabee4987d70f306233cf39094ba7"
+   }
+  ],
+  "version": "0.22.1"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "bitflags",
+  "repository": "https://github.com/bitflags/bitflags",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+   }
+  ],
+  "version": "2.13.2"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "bumpalo",
+  "repository": "https://github.com/fitzgen/bumpalo",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "65f94e99ddaf4f5d1782a6dae23f35d4293a9a01444a13135a6887017d353cee"
+   }
+  ],
+  "version": "3.20.4"
+ },
+ {
+  "license": "Zlib OR Apache-2.0 OR MIT",
+  "name": "bytemuck",
+  "repository": "https://github.com/Lokathor/bytemuck",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "e3ba223bb1423f0aad8c3dfce0fe3148db48926d41e6fbc3afbbf5ff9e1c89cb"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "9df9ba60a11af705f2e451b53762686e615d86f76b169cf075c3237730dbd7e2"
+   },
+   {
+    "file": "LICENSE-ZLIB",
+    "sha256": "84b34dd7608f7fb9b17bd588a6bf392bf7de504e2716f024a77d89f1b145a151"
+   }
+  ],
+  "version": "1.25.2"
+ },
+ {
+  "license": "Unlicense OR MIT",
+  "name": "byteorder-lite",
+  "repository": "https://github.com/image-rs/byteorder-lite",
+  "texts": [
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+   },
+   {
+    "file": "UNLICENSE",
+    "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
+   }
+  ],
+  "version": "0.1.0"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "cfg-if",
+  "repository": "https://github.com/rust-lang/cfg-if",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+   }
+  ],
+  "version": "1.0.5"
+ },
+ {
+  "license": "MIT",
+  "name": "color_quant",
+  "repository": "https://github.com/image-rs/color_quant.git",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "592dc80f1a865d20d61a2006a2d29ce34a2bc28cd7e868ab300fdeed6da154ca"
+   }
+  ],
+  "version": "1.1.0"
+ },
+ {
+  "license": "MIT",
+  "name": "core_maths",
+  "repository": "https://github.com/robertbastian/core_maths",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "9ebf8c4cc0b735ca13a766451f7b8097db3185975ceb2ba94b5abf439156a91f"
+   }
+  ],
+  "version": "0.1.1"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "crc32fast",
+  "repository": "https://github.com/srijs/rust-crc32fast",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "61d383b05b87d78f94d2937e2580cce47226d17823c0430fbcad09596537efcf"
+   }
+  ],
+  "version": "1.5.6"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "data-url",
+  "repository": "https://github.com/servo/rust-url",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "b38f11f6096706e6de553dabe2a7ed142d59b6fa8c97e290c67496154745cdd5"
+   }
+  ],
+  "version": "0.3.2"
+ },
+ {
+  "license": "Apache-2.0 OR MIT",
+  "name": "equivalent",
+  "repository": "https://github.com/indexmap-rs/equivalent",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "7365cc8878a1d7ce155a58c4ca09c3d7a6be413efa5334a80ea842912b669349"
+   }
+  ],
+  "version": "1.0.3"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "euclid",
+  "repository": "https://github.com/servo/euclid",
+  "texts": [
+   {
+    "file": "COPYRIGHT",
+    "sha256": "ec82b96487e9e778ee610c7ab245162464782cfa1f555c2299333f8dbe5c036a"
+   },
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "62065228e42caebca7e7d7db1204cbb867033de5982ca4009928915e4095f3a3"
+   }
+  ],
+  "version": "0.22.14"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "fdeflate",
+  "repository": "https://github.com/image-rs/fdeflate",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "c77a4cf9da729987d0fe7ccd811e3bd27393914ddf3d23467c18cc22954513b3"
+   }
+  ],
+  "version": "0.3.7"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "flate2",
+  "repository": "https://github.com/rust-lang/flate2-rs",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "025436edff4cfcdde17a5811fdea78892d8482efd1abdec5a17872d07a4f2112"
+   }
+  ],
+  "version": "1.1.11"
+ },
+ {
+  "license": "MIT",
+  "name": "float-cmp",
+  "repository": "https://github.com/mikedilger/float-cmp",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "40be1e77825d7e49485a2e43d89bed29dfff29f8f529e71d3c683656021f0d08"
+   }
+  ],
+  "version": "0.9.0"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "font-types",
+  "repository": "https://github.com/googlefonts/fontations",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a14f7d685a79c0f4fb64aee305527a6d5fa55f2401f4e6d688d7b1301868e6c0"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "8a62fa27ffdccc3df19dce90f8bb3d572e27aecffc1a383d0c2601834dcec434"
+   }
+  ],
+  "version": "0.11.3"
+ },
+ {
+  "license": "MIT",
+  "name": "fontconfig-parser",
+  "repository": "https://github.com/Riey/fontconfig-parser",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "f421b8e542226295b847c1503204b08051bfd48150c645f065a41b06b60671ad"
+   }
+  ],
+  "version": "0.5.9"
+ },
+ {
+  "license": "MIT",
+  "name": "fontdb",
+  "repository": "https://github.com/RazrFalcon/fontdb",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "59a1fdac3bd550043599bd159fd70f09a1108c2b09e3751d39b11e1ff8e51f00"
+   }
+  ],
+  "version": "0.23.0"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "gif",
+  "repository": "https://github.com/image-rs/image-gif",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "769f80b5bcb42ed0af4e4d2fd74e1ac9bf843cb80c5a29219d1ef3544428a6bb"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "77257f3d2181236b1aee78920238062ae64efe13c5d858b2db126e79c9e1b14f"
+   }
+  ],
+  "version": "0.14.2"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "hashbrown",
+  "repository": "https://github.com/rust-lang/hashbrown",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "ff8f68cb076caf8cefe7a6430d4ac086ce6af2ca8ce2c4e5a2004d4552ef52a2"
+   }
+  ],
+  "version": "0.17.2"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "image-webp",
+  "repository": "https://github.com/image-rs/image-webp",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "c77a4cf9da729987d0fe7ccd811e3bd27393914ddf3d23467c18cc22954513b3"
+   }
+  ],
+  "version": "0.2.5"
+ },
+ {
+  "license": "MIT",
+  "name": "imagesize",
+  "repository": "https://github.com/Roughsketch/imagesize",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "fa0d694967d5c279e70a5c7b7e4b9929e4c1c8c1b8506998e66fc2f1547b200a"
+   }
+  ],
+  "version": "0.14.0"
+ },
+ {
+  "license": "Apache-2.0 OR MIT",
+  "name": "indexmap",
+  "repository": "https://github.com/indexmap-rs/indexmap",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "ecc269ef87fd38a1d98e30bfac9ba964a9dbd9315c3770fed98d4d7cb5882055"
+   }
+  ],
+  "version": "2.15.0"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "itoa",
+  "repository": "https://github.com/dtolnay/itoa",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+   }
+  ],
+  "version": "1.0.19"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "krilla",
+  "repository": "https://github.com/LaurenzV/krilla",
+  "texts": [
+   {
+    "file": "LICENSE_APACHE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "file": "LICENSE_MIT",
+    "sha256": "9d1eb142840c7acfd5511b4dd298cece3f0053f5809228906445cd8a3365592f"
+   }
+  ],
+  "version": "0.8.2"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "krilla-svg",
+  "repository": "https://github.com/LaurenzV/krilla",
+  "texts": [
+   {
+    "file": "LICENSE_APACHE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "file": "LICENSE_MIT",
+    "sha256": "9d1eb142840c7acfd5511b4dd298cece3f0053f5809228906445cd8a3365592f"
+   }
+  ],
+  "version": "0.8.1"
+ },
+ {
+  "license": "Apache-2.0 OR MIT",
+  "name": "kurbo",
+  "repository": "https://github.com/linebender/kurbo",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "23c23145f6eac25c28cdcc03d38506a5712a9a8cffb5bd5301457f6173ea696e"
+   }
+  ],
+  "version": "0.13.1"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "libc",
+  "repository": "https://github.com/rust-lang/libc",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "123a331b5dbf04c30097fa43b8f858bc85df671fe776de498d01f3d6b7c1f69e"
+   }
+  ],
+  "version": "0.2.191"
+ },
+ {
+  "license": "MIT",
+  "name": "libm",
+  "repository": "https://github.com/rust-lang/compiler-builtins",
+  "texts": [
+   {
+    "file": "LICENSE.txt",
+    "sha256": "3823dda7cf046602f4b4e77ec8e227863dc4736037cc85bb33d9f19febe16bb7"
+   }
+  ],
+  "version": "0.2.16"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "log",
+  "repository": "https://github.com/rust-lang/log",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+   }
+  ],
+  "version": "0.4.35"
+ },
+ {
+  "license": "Unlicense OR MIT",
+  "name": "memchr",
+  "repository": "https://github.com/BurntSushi/memchr",
+  "texts": [
+   {
+    "file": "COPYING",
+    "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f"
+   },
+   {
+    "file": "UNLICENSE",
+    "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
+   }
+  ],
+  "version": "2.8.4"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "memmap2",
+  "repository": "https://github.com/RazrFalcon/memmap2-rs",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "04ea4849dba9dcae07113850c6f1b1a69052c625210639914eee352023f750ad"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "0d25d03b5ab49576178ad0cae7a2648d12c17ad0452fe49c07e55e4b59aa5257"
+   }
+  ],
+  "version": "0.9.12"
+ },
+ {
+  "license": "MIT OR Zlib OR Apache-2.0",
+  "name": "miniz_oxide",
+  "repository": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "4108245a1f2df9d4e94df8abed5b4ba0759bb2f9b40a6b939f1be141077ae50b"
+   },
+   {
+    "file": "LICENSE-APACHE.md",
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+   },
+   {
+    "file": "LICENSE-MIT.md",
+    "sha256": "799e9ca9d179295ef372f25d3769cdda7d25bb2668add6a6a1e22d1e4c678b8d"
+   },
+   {
+    "file": "LICENSE-ZLIB.md",
+    "sha256": "0a54e647fe54104658b5e563c04c6f9edf251710e47bce692e0bd990a4ddaa39"
+   }
+  ],
+  "version": "0.8.9"
+ },
+ {
+  "license": "MIT OR Zlib OR Apache-2.0",
+  "name": "miniz_oxide",
+  "repository": "https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "4108245a1f2df9d4e94df8abed5b4ba0759bb2f9b40a6b939f1be141077ae50b"
+   },
+   {
+    "file": "LICENSE-APACHE.md",
+    "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+   },
+   {
+    "file": "LICENSE-MIT.md",
+    "sha256": "799e9ca9d179295ef372f25d3769cdda7d25bb2668add6a6a1e22d1e4c678b8d"
+   },
+   {
+    "file": "LICENSE-ZLIB.md",
+    "sha256": "0a54e647fe54104658b5e563c04c6f9edf251710e47bce692e0bd990a4ddaa39"
+   }
+  ],
+  "version": "0.9.1"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "num-traits",
+  "repository": "https://github.com/rust-num/num-traits",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+   }
+  ],
+  "version": "0.2.19"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "pdf-writer",
+  "repository": "https://github.com/typst/pdf-writer",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+   }
+  ],
+  "version": "0.15.0"
+ },
+ {
+  "license": "MIT",
+  "name": "pico-args",
+  "repository": "https://github.com/RazrFalcon/pico-args",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "f71452d91682fdae0ca948b18cfed53a953d1237740dd80371c76a5c1c7bbe91"
+   }
+  ],
+  "version": "0.5.0"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "png",
+  "repository": "https://github.com/image-rs/image-png",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "eaf40297c75da471f7cda1f3458e8d91b4b2ec866e609527a13acfa93b638652"
+   }
+  ],
+  "version": "0.18.1"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "polycool",
+  "repository": "https://github.com/linebender/kurbo",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "23c23145f6eac25c28cdcc03d38506a5712a9a8cffb5bd5301457f6173ea696e"
+   }
+  ],
+  "version": "0.4.0"
+ },
+ {
+  "license": "MIT/Apache-2.0",
+  "name": "quick-error",
+  "repository": "http://github.com/tailhook/quick-error",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "058f01fe181608d027fcde7e528fc03ea3cf90f30903c407644b0a9bbc54f500"
+   }
+  ],
+  "version": "2.0.1"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "read-fonts",
+  "repository": "https://github.com/googlefonts/fontations",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a14f7d685a79c0f4fb64aee305527a6d5fa55f2401f4e6d688d7b1301868e6c0"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "8a62fa27ffdccc3df19dce90f8bb3d572e27aecffc1a383d0c2601834dcec434"
+   }
+  ],
+  "version": "0.39.2"
+ },
+ {
+  "license": "Apache-2.0 OR MIT",
+  "name": "resvg",
+  "repository": "https://github.com/linebender/resvg",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "f5d934dc281b44e0003ee461ac740b18b6629a454decd872c774d34e4ee0b21d"
+   }
+  ],
+  "version": "0.47.0"
+ },
+ {
+  "license": "MIT",
+  "name": "rgb",
+  "repository": "https://github.com/kornelski/rust-rgb",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "457b464bc0fba8a3d67d2458569104f5611869f0c1563a1a12d9c51a0bca9261"
+   }
+  ],
+  "version": "0.8.53"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "roxmltree",
+  "repository": "https://github.com/RazrFalcon/roxmltree",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "fffe218c1e349e1d482a05677f2ce850502f88298174d77f6ac7c04821db7899"
+   }
+  ],
+  "version": "0.21.3"
+ },
+ {
+  "license": "Apache-2.0 OR MIT",
+  "name": "rustc-hash",
+  "repository": "https://github.com/rust-lang/rustc-hash",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "95bd3988beee069fa2848f648dab43cc6e0b2add2ad6bcb17360caf749802bcc"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652"
+   }
+  ],
+  "version": "2.1.4"
+ },
+ {
+  "license": "MIT",
+  "name": "rustybuzz",
+  "repository": "https://github.com/harfbuzz/rustybuzz",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "3a7c3f0b887abb7c638faf022d29257418458614c6724b120ceeffb279f9c7d2"
+   }
+  ],
+  "version": "0.20.1"
+ },
+ {
+  "license": "Apache-2.0 OR BSL-1.0",
+  "name": "ryu",
+  "repository": "https://github.com/dtolnay/ryu",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+   },
+   {
+    "file": "LICENSE-BOOST",
+    "sha256": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+   }
+  ],
+  "version": "1.0.23"
+ },
+ {
+  "license": "MIT",
+  "name": "simd-adler32",
+  "repository": "https://github.com/mcountryman/simd-adler32",
+  "texts": [
+   {
+    "file": "LICENSE.md",
+    "sha256": "42a35170233e83e18856792e748de4c1ce4a63b2afce9a370c89ef3fe23f9f2d"
+   }
+  ],
+  "version": "0.3.10"
+ },
+ {
+  "license": "Apache-2.0 OR MIT",
+  "name": "simplecss",
+  "repository": "https://github.com/linebender/simplecss",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "0b5f24524360e15bcf9fb79bca875f5aa62f01f94f2988e23238c7ec0e6e8784"
+   }
+  ],
+  "version": "0.2.2"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "siphasher",
+  "repository": "https://github.com/jedisct1/rust-siphash",
+  "texts": [
+   {
+    "file": "COPYING",
+    "sha256": "c962ee4d1d05ddc138b202b2540219ebc57893fcf97b364852094a9a94ce1365"
+   },
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "f9c4c77baa3828004ee54b8a4f2db2e88ed44a6237a493965bf551fac0fcb62d"
+   }
+  ],
+  "version": "1.0.5"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "skrifa",
+  "repository": "https://github.com/googlefonts/fontations",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a14f7d685a79c0f4fb64aee305527a6d5fa55f2401f4e6d688d7b1301868e6c0"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "8a62fa27ffdccc3df19dce90f8bb3d572e27aecffc1a383d0c2601834dcec434"
+   }
+  ],
+  "version": "0.42.1"
+ },
+ {
+  "license": "Zlib",
+  "name": "slotmap",
+  "repository": "https://github.com/orlp/slotmap",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "6cec81441b2ab2b5090954c1fb5d0bcca81b86487b5849061fa8952d20ef67d4"
+   }
+  ],
+  "version": "1.1.1"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "smallvec",
+  "repository": "https://github.com/smallvec/smallvec",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "0b28172679e0009b655da42797c03fd163a3379d5cfa67ba1f1655e974a2a1a9"
+   }
+  ],
+  "version": "1.16.6"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "stable_deref_trait",
+  "repository": "https://github.com/storyyeller/stable_deref_trait",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "5e05b024f653a5ce199e77cbbbd42fb5553562ec714b819421ed0c3e552a75d7"
+   }
+  ],
+  "version": "1.2.1"
+ },
+ {
+  "license": "MIT",
+  "name": "strict-num",
+  "repository": "https://github.com/RazrFalcon/strict-num",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "3085885678bb161f6c472bbd331f66a2550b555eb76128f7f8247779128199c0"
+   }
+  ],
+  "version": "0.1.1"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "subsetter",
+  "repository": "https://github.com/typst/subsetter",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+   },
+   {
+    "file": "NOTICE",
+    "sha256": "756e3179c6911701fb3fd41e5a364a7fe38360670955444aab40a0070a512c27"
+   }
+  ],
+  "version": "0.2.6"
+ },
+ {
+  "license": "Apache-2.0 OR MIT",
+  "name": "svgtypes",
+  "repository": "https://github.com/linebender/svgtypes",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "f3c9fe731c701ed77fd5fbaac573872af04dc5869385eb9bd5e3c73c42713814"
+   }
+  ],
+  "version": "0.16.2"
+ },
+ {
+  "license": "BSD-3-Clause",
+  "name": "tiny-skia",
+  "repository": "https://github.com/linebender/tiny-skia",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "6d41e05f1d54fe726997cb0334ec539f1dff50600b1d5d90462ec2b392770ced"
+   }
+  ],
+  "version": "0.12.0"
+ },
+ {
+  "license": "BSD-3-Clause",
+  "name": "tiny-skia-path",
+  "repository": "https://github.com/linebender/tiny-skia/tree/master/path",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "6d41e05f1d54fe726997cb0334ec539f1dff50600b1d5d90462ec2b392770ced"
+   }
+  ],
+  "version": "0.12.0"
+ },
+ {
+  "license": "Zlib OR Apache-2.0 OR MIT",
+  "name": "tinyvec",
+  "repository": "https://github.com/Lokathor/tinyvec",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE.md",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   {
+    "file": "LICENSE-MIT.md",
+    "sha256": "fd80a26fbb3f644af1fa994134446702932968519797227e07a1368dea80f0bc"
+   },
+   {
+    "file": "LICENSE-ZLIB.md",
+    "sha256": "84b34dd7608f7fb9b17bd588a6bf392bf7de504e2716f024a77d89f1b145a151"
+   }
+  ],
+  "version": "1.13.3"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "ttf-parser",
+  "repository": "https://github.com/harfbuzz/ttf-parser",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "f3c9fe731c701ed77fd5fbaac573872af04dc5869385eb9bd5e3c73c42713814"
+   }
+  ],
+  "version": "0.25.1"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "unicode-bidi",
+  "repository": "https://github.com/servo/unicode-bidi",
+  "texts": [
+   {
+    "file": "COPYRIGHT",
+    "sha256": "edb20b474f6cbd4f4db066b54a9e0f687d0009d309412a63431189b59b8e2a07"
+   },
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0"
+   }
+  ],
+  "version": "0.3.18"
+ },
+ {
+  "license": "MIT/Apache-2.0",
+  "name": "unicode-bidi-mirroring",
+  "repository": "https://github.com/RazrFalcon/unicode-bidi-mirroring",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "59a1fdac3bd550043599bd159fd70f09a1108c2b09e3751d39b11e1ff8e51f00"
+   }
+  ],
+  "version": "0.4.0"
+ },
+ {
+  "license": "MIT/Apache-2.0",
+  "name": "unicode-ccc",
+  "repository": "https://github.com/RazrFalcon/unicode-ccc",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "59a1fdac3bd550043599bd159fd70f09a1108c2b09e3751d39b11e1ff8e51f00"
+   }
+  ],
+  "version": "0.4.0"
+ },
+ {
+  "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+  "name": "unicode-properties",
+  "repository": "https://github.com/unicode-rs/unicode-properties",
+  "texts": [
+   {
+    "file": "COPYRIGHT",
+    "sha256": "23860c2a7b5d96b21569afedf033469bab9fe14a1b24a35068b8641c578ce24d"
+   },
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0"
+   },
+   {
+    "file": "LICENSE-UNICODE",
+    "sha256": "e7a93b009565cfce55919a381437ac4db883e9da2126fa28b91d12732bc53d96"
+   }
+  ],
+  "version": "0.1.5"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "unicode-script",
+  "repository": "https://github.com/unicode-rs/unicode-script",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "512a9e571c08a0fc9093dfffb56c27e960f216b7d7660d54c34dc87c596b993f"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "15656cc11a8331f28c0986b8ab97220d3e76f98e60ed388b5ffad37dfac4710c"
+   }
+  ],
+  "version": "0.5.9"
+ },
+ {
+  "license": "MIT/Apache-2.0",
+  "name": "unicode-vo",
+  "repository": "https://github.com/RazrFalcon/unicode-vo",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "0b5f24524360e15bcf9fb79bca875f5aa62f01f94f2988e23238c7ec0e6e8784"
+   }
+  ],
+  "version": "0.1.0"
+ },
+ {
+  "license": "Apache-2.0 OR MIT",
+  "name": "usvg",
+  "repository": "https://github.com/linebender/resvg",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "f5d934dc281b44e0003ee461ac740b18b6629a454decd872c774d34e4ee0b21d"
+   }
+  ],
+  "version": "0.47.0"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "weezl",
+  "repository": "https://github.com/image-rs/weezl",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "769f80b5bcb42ed0af4e4d2fd74e1ac9bf843cb80c5a29219d1ef3544428a6bb"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "573f5227db835cd30bbdd3aed3f82615f80119a4d5c82b4daf642dbfe2b6afde"
+   }
+  ],
+  "version": "0.1.12"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "write-fonts",
+  "repository": "https://github.com/googlefonts/fontations",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "a14f7d685a79c0f4fb64aee305527a6d5fa55f2401f4e6d688d7b1301868e6c0"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "8a62fa27ffdccc3df19dce90f8bb3d572e27aecffc1a383d0c2601834dcec434"
+   }
+  ],
+  "version": "0.48.1"
+ },
+ {
+  "license": "MIT",
+  "name": "xmlwriter",
+  "repository": "https://github.com/RazrFalcon/xmlwriter",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "2cdce1ff4ca8f455ef169691ea493407e23c32ecdea5fd9b3a6fc82be5b49b5a"
+   }
+  ],
+  "version": "0.1.0"
+ },
+ {
+  "license": "MIT OR Apache-2.0",
+  "name": "xmp-writer",
+  "repository": "https://github.com/typst/xmp-writer",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1"
+   }
+  ],
+  "version": "0.3.3"
+ },
+ {
+  "license": "Unicode-3.0",
+  "name": "yoke",
+  "repository": "https://github.com/unicode-org/icu4x",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+   }
+  ],
+  "version": "0.8.4"
+ },
+ {
+  "license": "Unicode-3.0",
+  "name": "zerofrom",
+  "repository": "https://github.com/unicode-org/icu4x",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "f367c1b8e1aa262435251e442901da4607b4650e0e63a026f5044473ecfb90f2"
+   }
+  ],
+  "version": "0.1.8"
+ },
+ {
+  "license": "Zlib",
+  "name": "zlib-rs",
+  "repository": "https://github.com/trifectatechfoundation/zlib-rs",
+  "texts": [
+   {
+    "file": "LICENSE",
+    "sha256": "e72111c52b7d96ebe25348dee19f0744f444d3c95ae6b1ecb6ccaecc5bce05ba"
+   }
+  ],
+  "version": "0.6.9"
+ },
+ {
+  "license": "MIT OR Apache-2.0 OR Zlib",
+  "name": "zune-core",
+  "repository": "https://github.com/etemesi254/zune-image",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "d30047bca3b516639339a3c279bb84c3483124fb5a9dafe3c75056a85090e745"
+   },
+   {
+    "file": "LICENSE-ZLIB",
+    "sha256": "d201d14804d3bcd3b944147173175e4abfbd838b7c8069b6bd3452496bf13e6c"
+   }
+  ],
+  "version": "0.5.4"
+ },
+ {
+  "license": "MIT OR Apache-2.0 OR Zlib",
+  "name": "zune-jpeg",
+  "repository": "https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg",
+  "texts": [
+   {
+    "file": "LICENSE-APACHE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   },
+   {
+    "file": "LICENSE-MIT",
+    "sha256": "d30047bca3b516639339a3c279bb84c3483124fb5a9dafe3c75056a85090e745"
+   },
+   {
+    "file": "LICENSE-ZLIB",
+    "sha256": "d201d14804d3bcd3b944147173175e4abfbd838b7c8069b6bd3452496bf13e6c"
+   }
+  ],
+  "version": "0.5.15"
+ }
+]
