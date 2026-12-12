@@ -1,10 +1,23 @@
 version: 2
+# Updates wait two weeks after publication, as CONTRIBUTING.md requires.
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 14
   - package-ecosystem: cargo
     directory: /Rust
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 14
+    ignore:
+      # usvg and resvg must stay on the usvg version krilla-svg is built against,
+      # and new releases change their API, so they're updated together, by hand,
+      # with krilla and krilla-svg (see RELEASING.md).
+      - dependency-name: usvg
+      - dependency-name: resvg
+      - dependency-name: krilla
+      - dependency-name: krilla-svg
