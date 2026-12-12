@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-12)
 
 - `VectorRenderer` converts SVG to a one-page vector PDF (searchable text,
   subset fonts) or a PNG, synchronously and safely from any thread.
