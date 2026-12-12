@@ -32,6 +32,8 @@ jobs:
         run: |
           cargo fetch --manifest-path Rust/Cargo.toml --locked
           PYTHONDONTWRITEBYTECODE=1 python3 Scripts/license-inventory.py --check
+      - name: Check that every locked crate is at least two weeks old
+        run: PYTHONDONTWRITEBYTECODE=1 python3 Scripts/check-dependency-age.py
       - name: Check Python scripts
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile Scripts/*.py
       - name: Check shell scripts

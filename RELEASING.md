@@ -10,13 +10,22 @@ whose asset `Package.swift` references by URL and checksum).
    `Scripts/license-inventory.py --write` and review `THIRD-PARTY.md`.
    For a krilla update, replace `Licenses/Source/krilla` and
    `Licenses/Upstream/krilla` with the new version's archive and notices.
-2. Create the GitHub release `bridge-vX.Y.Z` (the tag can point at the commit
-   that changes the bridge).
-3. Run the **Release bridge** workflow with `release: bridge-vX.Y.Z`. It builds
-   every Apple target, tests the asset and uploads it to the release.
-4. Run `Scripts/set-bridge-release.py bridge-vX.Y.Z <checksum>` with the
-   checksum from the workflow summary, commit, and verify `swift package resolve`
-   in a clean checkout without `Artifacts/`.
+2. Merge the change to `main` and wait for CI to pass there.
+3. On a Mac with Xcode and the GitHub CLI, on an up-to-date `main`, run
+
+       Scripts/publish-bridge-release.sh bridge-vX.Y.Z
+
+   It creates the release at `main`, runs the **Release bridge** workflow,
+   which builds every Apple target, tests the asset and uploads it, checks the
+   uploaded asset's checksum, points `Package.swift` at it with
+   `Scripts/set-bridge-release.py`, verifies that a clean checkout without
+   `Artifacts/` downloads the asset and builds, and opens a pull request.
+4. Merge that pull request.
+
+To do the same by hand: create the release `bridge-vX.Y.Z` at `main`, run the
+**Release bridge** workflow with `release: bridge-vX.Y.Z`, then run
+`Scripts/set-bridge-release.py bridge-vX.Y.Z <checksum>` with the checksum from
+the workflow summary, and verify `swift build` in a clean checkout.
 
 ## Package
 
