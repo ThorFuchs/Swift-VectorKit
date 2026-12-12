@@ -16,7 +16,9 @@ import Testing
         let document = try #require(PDFDocument(data: pdf.data))
         #expect(document.pageCount == 1)
         let page = try #require(document.page(at: 0))
-        #expect(page.bounds(for: .mediaBox).size == pdf.size)
+        // PDF stores coordinates with fewer decimal places.
+        let mediaBox = page.bounds(for: .mediaBox).size
+        #expect(abs(mediaBox.width - pdf.size.width) < 0.001 && abs(mediaBox.height - pdf.size.height) < 0.001, "\(mediaBox) vs \(pdf.size)")
         #expect(page.string?.contains(word) == true, "\(name): searchable text")
 
         let png = try renderer.png(from: svg, scale: 2)
