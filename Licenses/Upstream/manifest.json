@@ -1,0 +1,19 @@
+{
+ "Upstream/krilla/LICENSE_APACHE": {
+  "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "url": "https://github.com/LaurenzV/krilla/blob/3ffdf0588cf98050aad6edba51ca70162e1fb5b5/LICENSE_APACHE"
+ },
+ "Upstream/krilla/LICENSE_MIT": {
+  "sha256": "9d1eb142840c7acfd5511b4dd298cece3f0053f5809228906445cd8a3365592f",
+  "url": "https://github.com/LaurenzV/krilla/blob/3ffdf0588cf98050aad6edba51ca70162e1fb5b5/LICENSE_MIT"
+ },
+ "Upstream/krilla/MPL-2.0-reference.txt": {
+  "note": "Reference text; applicability to the krilla notice requires review.",
+  "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+  "url": "https://www.mozilla.org/media/MPL/2.0/index.815ca599c9df.txt"
+ },
+ "Upstream/krilla/NOTICE.md": {
+  "sha256": "7aa87a70e18c9c160b5a14e24b46a8e407858b21fed635920c701657b4bd7976",
+  "url": "https://github.com/LaurenzV/krilla/blob/3ffdf0588cf98050aad6edba51ca70162e1fb5b5/NOTICE.md"
+ }
+}

@@ -1,0 +1,28 @@
+[package]
+name = "vectorkit-bridge"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+license = "Apache-2.0"
+publish = false
+description = "C bridge of Swift-VectorKit: SVG to vector PDF (usvg + krilla) and PNG (resvg)."
+
+[lib]
+name = "vectorkit_bridge"
+# staticlib only: with an additional rlib crate type, rustc skips LTO.
+crate-type = ["staticlib"]
+
+[dependencies]
+krilla = "=0.8.2"
+krilla-svg = "=0.8.1"
+usvg = { version = "=0.47.0", default-features = false, features = ["text", "memmap-fonts"] }
+resvg = { version = "=0.47.0", default-features = false, features = ["text", "memmap-fonts", "raster-images"] }
+
+# The release profile of the Swift-Typst bridge: fat LTO and one codegen unit
+# keep the archive small; unwinding stays enabled because every FFI entry point
+# catches panics.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+panic = "unwind"

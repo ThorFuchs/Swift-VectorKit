@@ -1,0 +1,18 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+- `VectorRenderer` converts SVG to a one-page vector PDF (searchable text,
+  subset fonts) or a PNG, synchronously and safely from any thread.
+- `VectorFontSet` with CoreText fonts (`system`, `coreText(...)`) or font data;
+  fonts that can't be read as files are rebuilt from their tables.
+- `SVGFlattener` turns WebKit-rendered SVG with `<foreignObject>` labels into
+  static SVG.
+- Hardened parsing: no DTDs, node, size and pixel limits, no file or network
+  access for images.
+- Rust bridge (usvg 0.47, krilla 0.8, resvg 0.47) prelinked to export only its
+  C API.
+- The bridge ships as a release asset (`bridge-v…`) referenced by URL and
+  checksum; a local build in `Artifacts/` takes precedence. The asset contains
+  the license inventory of the 80 linked crates, krilla's upstream notices and
+  source, and the Rust standard library's licenses.

@@ -1,0 +1,30 @@
+name: Link probe
+
+on:
+  push:
+    branches: [claude/link-probe]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    name: Two Rust static libraries in one Apple binary
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.94.1 --profile minimal
+          rustup default 1.94.1
+          rustup target add aarch64-apple-darwin aarch64-apple-ios-sim aarch64-apple-ios
+      - name: macOS (link and run)
+        run: Spike/LinkProbe/probe.sh aarch64-apple-darwin arm64-apple-macos14.0 macosx run
+      - name: iOS Simulator (link)
+        run: Spike/LinkProbe/probe.sh aarch64-apple-ios-sim arm64-apple-ios17.0-simulator iphonesimulator
+      - name: iOS device (link)
+        run: Spike/LinkProbe/probe.sh aarch64-apple-ios arm64-apple-ios17.0 iphoneos

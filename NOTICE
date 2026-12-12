@@ -1,0 +1,8 @@
+Swift-VectorKit
+Copyright 2026 Thor Fuchs
+
+This product includes software developed by third parties, linked into the
+prebuilt Rust bridge: usvg, resvg and tiny-skia (linebender), krilla and
+krilla-svg (Laurenz Stampfl), the Rust standard library, and the crates listed
+in THIRD-PARTY.md. Their licenses and notices are in Licenses/ and inside the
+bridge XCFramework.

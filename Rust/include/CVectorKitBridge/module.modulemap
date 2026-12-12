@@ -1,0 +1,4 @@
+module CVectorKitBridge {
+    header "vectorkit_bridge.h"
+    export *
+}
