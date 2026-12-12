@@ -18,7 +18,9 @@ case "$target" in
   *) echo "Unsupported Rust target: $target" >&2; exit 1 ;;
 esac
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
-export MACOSX_DEPLOYMENT_TARGET=14.0 IPHONEOS_DEPLOYMENT_TARGET=17.0 XROS_DEPLOYMENT_TARGET=1.0
+# No global *_DEPLOYMENT_TARGET: it also applies to the host proc-macro libraries Cargo
+# builds, which then fail to load. The bridge has no C code, and Rust's own minimum
+# deployment targets are below the package's.
 export CARGO_TARGET_DIR="${CARGO_TARGET_DIR:-$root/.build/rust}"
 cargo build --manifest-path "$root/Rust/Cargo.toml" --locked --release --target "$target"
 
