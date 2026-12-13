@@ -1,12 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-13)
 
 ### Breaking changes
 
 - The package now requires macOS 15 and iOS 18 or later, the platform floor
   shared by every package in the engine portfolio. The bridge build targets
-  the same versions; the published bridge-v0.1.0 asset keeps working.
+  the same versions; 0.2.0 keeps using the published bridge-v0.1.0 asset.
 
 ## 0.1.0 (2026-12-12)
 
