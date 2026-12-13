@@ -23,7 +23,7 @@ let package = Package(
     name: "Swift-VectorKit",
     // visionOS needs Rust's standard library built from source (a tier 3 target);
     // engine packages keep their WebKit PDF path there.
-    platforms: [.macOS(.v14), .iOS(.v17)],
+    platforms: [.macOS(.v15), .iOS(.v18)],
     products: [
         .library(name: "VectorKit", targets: ["VectorKit"]),
     ],
