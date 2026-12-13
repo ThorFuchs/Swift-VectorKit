@@ -51,7 +51,7 @@ swift test
 cargo test --manifest-path Rust/Cargo.toml --release
 ```
 
-Supported platforms: macOS 14 and iOS 17 or later. visionOS is a tier 3 Rust
+Supported platforms: macOS 15 and iOS 18 or later. visionOS is a tier 3 Rust
 target without a prebuilt standard library; supporting it needs a pinned
 nightly toolchain with `build-std`, which is an open decision.
 
