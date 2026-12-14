@@ -1,5 +1,11 @@
 # Swift-VectorKit
 
+[![Version](https://img.shields.io/github/v/tag/ThorFuchs/Swift-VectorKit?sort=semver&filter=%21bridge-%2A&label=version)](https://github.com/ThorFuchs/Swift-VectorKit/tags)
+[![CI](https://github.com/ThorFuchs/Swift-VectorKit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ThorFuchs/Swift-VectorKit/actions/workflows/ci.yml)
+[![Swift 6.4](https://img.shields.io/badge/Swift-6.4-orange.svg)](https://www.swift.org)
+[![Platforms](https://img.shields.io/badge/platforms-macOS%2015%20%7C%20iOS%2018-lightgrey.svg)](#building)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 SVG to vector PDF and PNG for Apple platforms, without WebKit.
 
 Swift-VectorKit is the shared rendering core of the Swift engine packages
@@ -67,6 +73,30 @@ and its checksum, and a local build in `Artifacts/` takes precedence.
 3. Run `Scripts/set-bridge-release.py bridge-v0.1.0 <checksum>` and commit.
 
 `Scripts/make-release-asset.sh` builds the same asset locally.
+
+## Related projects
+
+Swift-VectorKit is the shared rendering core of the Swift diagram family:
+Swift-ECharts, Swift-AntV, Swift-GraphViz and Swift-PlantUML draw their PDF and
+PNG with it. [Swift-Diagrams](https://github.com/ThorFuchs/Swift-Diagrams) puts
+the engines behind one API.
+
+| Package | What it is |
+| --- | --- |
+| [Swift-Diagrams](https://github.com/ThorFuchs/Swift-Diagrams) | One API for every engine below: a registry that finds the engine by fence or file extension, shared request, artwork and error types, and the adapters. Apps that show more than one kind of diagram depend on this. |
+| [Swift-Mermaid](https://github.com/ThorFuchs/Swift-Mermaid) | Mermaid diagrams (flowcharts, sequence, class, state, Gantt and more), drawn by bundled Mermaid in offscreen WebKit. |
+| [Swift-PlantUML](https://github.com/ThorFuchs/Swift-PlantUML) | PlantUML diagrams, drawn by PlantUML's JavaScript build in JavaScriptCore with Graphviz from Swift-GraphViz. |
+| [Swift-GraphViz](https://github.com/ThorFuchs/Swift-GraphViz) | DOT graphs with all eight Graphviz layout engines, from a Rust port of Graphviz linked into the app. |
+| [Swift-Vega-Lite](https://github.com/ThorFuchs/Swift-Vega-Lite) | Vega-Lite charts from JSON, drawn in JavaScriptCore. |
+| [Swift-ECharts](https://github.com/ThorFuchs/Swift-ECharts) | Apache ECharts charts from JSON, drawn in JavaScriptCore. |
+| [Swift-AntV](https://github.com/ThorFuchs/Swift-AntV) | AntV G2 charts from JSON, drawn in JavaScriptCore. |
+| [Swift-Diagram-Gallery](https://github.com/ThorFuchs/Swift-Diagram-Gallery) | A macOS demo app with every engine's examples side by side and a playground. |
+
+Beyond diagrams:
+
+| Package | Relationship |
+| --- | --- |
+| [Swift-Typst](https://github.com/ThorFuchs/Swift-Typst) | Embedded Typst; its Rust bridge shares an app with VectorKit's because each exports only its C API. |
 
 ## License
 
