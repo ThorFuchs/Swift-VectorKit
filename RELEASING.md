@@ -30,6 +30,6 @@ the workflow summary, and verify `swift build` in a clean checkout.
 ## Package
 
 1. Make sure CI passes on `main`, and the README requirements match the evidence.
-2. Set the version and date in `CHANGELOG.md`.
+2. Set the version and date in `CHANGELOG.md` and `CITATION.cff`.
 3. Create an annotated version tag and a GitHub release with the changelog
    entry. The Swift Package Index rebuilds the documentation for the new tag.

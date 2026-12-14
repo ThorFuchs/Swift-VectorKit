@@ -74,6 +74,12 @@ and its checksum, and a local build in `Artifacts/` takes precedence.
 
 `Scripts/make-release-asset.sh` builds the same asset locally.
 
+## Documentation
+
+The DocC reference and guides are published on the [Swift Package
+Index](https://swiftpackageindex.com/ThorFuchs/Swift-VectorKit). Run
+`Scripts/build-docc.sh` to validate and build them locally.
+
 ## Related projects
 
 Swift-VectorKit is the shared rendering core of the Swift diagram family:
@@ -97,6 +103,13 @@ Beyond diagrams:
 | Package | Relationship |
 | --- | --- |
 | [Swift-Typst](https://github.com/ThorFuchs/Swift-Typst) | Embedded Typst; its Rust bridge shares an app with VectorKit's because each exports only its C API. |
+
+## Contributing and support
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request, ask
+questions and report bugs as described in [SUPPORT.md](SUPPORT.md), and report
+vulnerabilities privately as described in [SECURITY.md](SECURITY.md). Everyone
+taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 

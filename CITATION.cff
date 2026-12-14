@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: If you use Swift-VectorKit in your work, please cite it as below.
+title: Swift-VectorKit
+abstract: SVG to vector PDF and PNG on Apple platforms without WebKit, the shared rendering core of the Swift diagram engines.
+type: software
+authors:
+  - given-names: Thor
+    family-names: Fuchs
+repository-code: https://github.com/ThorFuchs/Swift-VectorKit
+url: https://swiftpackageindex.com/ThorFuchs/Swift-VectorKit
+license: Apache-2.0
+version: 0.2.0
+keywords:
+  - swift
+  - svg
+  - pdf
+  - png
+  - vector-graphics
+  - rust
