@@ -38,7 +38,7 @@ by `SWIFT_VECTORKIT_BENCHMARK=1 swift test -c release --filter RenderBenchmark`
 | Mermaid flowchart | 12.7 ms | 34.3 ms |
 | Mermaid class diagram | 11.1 ms | 20.8 ms |
 
-The first PDF in a process takes 12.9 ms because it loads the system fonts.
+The first PDF in a process (the Mermaid flowchart, including loading the system fonts) took 12.9 ms.
 
 ## Requirements
 
