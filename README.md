@@ -25,6 +25,21 @@ Add the package to `Package.swift`:
 and the product `VectorKit` to your target. SwiftPM downloads the prebuilt
 bridge from the GitHub release; no Rust toolchain is needed.
 
+## Performance
+
+Release build on the GitHub Actions `xcode-27` macOS runner (Xcode 27.2), measured
+by `SWIFT_VECTORKIT_BENCHMARK=1 swift test -c release --filter RenderBenchmark`
+(CI run of 2026-12-16 on `64d8d7e`; absolute times vary with hardware and load):
+
+| SVG from the test fixtures | PDF | PNG at 2x |
+| --- | --- | --- |
+| ECharts bar chart | 3.7 ms | 11.5 ms |
+| ECharts gauge | 3.3 ms | 16.8 ms |
+| Mermaid flowchart | 12.7 ms | 34.3 ms |
+| Mermaid class diagram | 11.1 ms | 20.8 ms |
+
+The first PDF in a process takes 12.9 ms because it loads the system fonts.
+
 ## Requirements
 
 - Swift 6.4 tools and Xcode 27.2 or newer.
