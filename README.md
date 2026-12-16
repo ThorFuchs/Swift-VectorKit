@@ -3,18 +3,48 @@
 [![Version](https://img.shields.io/github/v/tag/ThorFuchs/Swift-VectorKit?sort=semver&filter=%21bridge-%2A&label=version)](https://github.com/ThorFuchs/Swift-VectorKit/tags)
 [![CI](https://github.com/ThorFuchs/Swift-VectorKit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ThorFuchs/Swift-VectorKit/actions/workflows/ci.yml)
 [![Swift 6.4](https://img.shields.io/badge/Swift-6.4-orange.svg)](https://www.swift.org)
-[![Platforms](https://img.shields.io/badge/platforms-macOS%2015%20%7C%20iOS%2018-lightgrey.svg)](#building)
+[![Platforms](https://img.shields.io/badge/platforms-macOS%2015%20%7C%20iOS%2018-lightgrey.svg)](#requirements)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
 SVG to vector PDF and PNG for Apple platforms, without WebKit.
 
-Swift-VectorKit is the shared rendering core of the Swift engine packages
-(Swift-Mermaid, Swift-KaTeX, Swift-ECharts and their successors). Engines
-produce SVG; VectorKit turns it into a searchable vector PDF or a PNG in a few
-milliseconds, on any thread, with the system's fonts.
+Swift-VectorKit is the shared rendering core of the Swift diagram engines
+(Swift-ECharts, Swift-Vega-Lite, Swift-AntV, Swift-GraphViz and
+Swift-PlantUML). Engines produce SVG; VectorKit turns it into a searchable
+vector PDF or a PNG in a few milliseconds, on any thread, with the system's
+fonts.
 
-> **Status:** released. Requires macOS 15 or iOS 18 or later. Add it with
-> `.package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.2.0")`.
+## Installation
+
+Add the package to `Package.swift`:
+
+```swift
+.package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.2.0"),
+```
+
+and the product `VectorKit` to your target. SwiftPM downloads the prebuilt
+bridge from the GitHub release; no Rust toolchain is needed.
+
+## Performance
+
+Release build on the GitHub Actions `xcode-27` macOS runner (Xcode 27.2), measured
+by `SWIFT_VECTORKIT_BENCHMARK=1 swift test -c release --filter RenderBenchmark`
+(CI run of 2026-12-16 on `64d8d7e`; absolute times vary with hardware and load):
+
+| SVG from the test fixtures | PDF | PNG at 2x |
+| --- | --- | --- |
+| ECharts bar chart | 3.7 ms | 11.5 ms |
+| ECharts gauge | 3.3 ms | 16.8 ms |
+| Mermaid flowchart | 12.7 ms | 34.3 ms |
+| Mermaid class diagram | 11.1 ms | 20.8 ms |
+
+The first PDF in a process (the Mermaid flowchart, including loading the system fonts) took 12.9 ms.
+
+## Requirements
+
+- Swift 6.4 tools and Xcode 27.2 or newer.
+- macOS 15 or iOS 18. visionOS isn't supported yet: Rust has no prebuilt
+  standard library for it (see [Building](#building)).
 
 ## How it works
 
@@ -83,9 +113,10 @@ Index](https://swiftpackageindex.com/ThorFuchs/Swift-VectorKit). Run
 ## Related projects
 
 Swift-VectorKit is the shared rendering core of the Swift diagram family:
-Swift-ECharts, Swift-AntV, Swift-GraphViz and Swift-PlantUML draw their PDF and
-PNG with it. [Swift-Diagrams](https://github.com/ThorFuchs/Swift-Diagrams) puts
-the engines behind one API.
+Swift-ECharts, Swift-Vega-Lite, Swift-AntV, Swift-GraphViz and Swift-PlantUML
+draw their PDF and PNG with it.
+[Swift-Diagrams](https://github.com/ThorFuchs/Swift-Diagrams) puts the engines
+behind one API.
 
 | Package | What it is |
 | --- | --- |
