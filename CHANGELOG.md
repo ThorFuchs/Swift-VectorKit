@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (2026-12-18)
 
+- visionOS 2 or later is supported. `Package.swift` points at the
+  bridge-v0.2.0 asset, which adds visionOS device and simulator slices to the
+  macOS and iOS ones, and CI builds the package for the visionOS Simulator.
 - The bridge builds with Rust 1.95.0, the first release with a prebuilt
   standard library for visionOS, and `Scripts/build-xcframework.sh` builds the
   visionOS device and simulator slices by default. The Release bridge workflow
