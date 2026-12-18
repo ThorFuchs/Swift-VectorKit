@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- The bridge builds with Rust 1.95.0, the first release with a prebuilt
+  standard library for visionOS, and `Scripts/build-xcframework.sh` builds the
+  visionOS device and simulator slices by default. The Release bridge workflow
+  installs those targets and builds the package for visionOS against the
+  asset. The license inventory of the Rust standard library is the 1.95.0 one.
+
 ## 0.2.0 (2026-12-13)
 
 ### Breaking changes

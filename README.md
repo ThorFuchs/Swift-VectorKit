@@ -43,8 +43,8 @@ The first PDF in a process (the Mermaid flowchart, including loading the system 
 ## Requirements
 
 - Swift 6.4 tools and Xcode 27.2 or newer.
-- macOS 15 or iOS 18. visionOS isn't supported yet: Rust has no prebuilt
-  standard library for it (see [Building](#building)).
+- macOS 15 or iOS 18. visionOS follows with the next bridge release (see
+  [Building](#building)).
 
 ## How it works
 
@@ -79,7 +79,7 @@ and nested SVG images, scripts, animations and links are ignored.
 
 ## Building
 
-Requires Xcode 27.2, Swift 6.4 tools and Rust 1.94.1 with the Apple targets.
+Requires Xcode 27.2, Swift 6.4 tools and Rust 1.95.0 with the Apple targets.
 
 ```sh
 rustup target add aarch64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim
@@ -88,9 +88,10 @@ swift test
 cargo test --manifest-path Rust/Cargo.toml --release
 ```
 
-Supported platforms: macOS 15 and iOS 18 or later. visionOS is a tier 3 Rust
-target without a prebuilt standard library; supporting it needs a pinned
-nightly toolchain with `build-std`, which is an open decision.
+Supported platforms: macOS 15 and iOS 18 or later. Since Rust 1.95 visionOS
+(`aarch64-apple-visionos`, `-sim`) is a tier 2 Rust target with a prebuilt
+standard library, so `Scripts/build-xcframework.sh` builds it by default; the
+package declares visionOS once a bridge release carries those slices.
 
 ## Releasing the bridge
 

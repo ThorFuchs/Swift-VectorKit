@@ -13,8 +13,8 @@ case "$target" in
   aarch64-apple-ios) triple=arm64-apple-ios18.0 sdk=iphoneos ;;
   aarch64-apple-ios-sim) triple=arm64-apple-ios18.0-simulator sdk=iphonesimulator ;;
   x86_64-apple-ios) triple=x86_64-apple-ios18.0-simulator sdk=iphonesimulator ;;
-  aarch64-apple-visionos) triple=arm64-apple-xros1.0 sdk=xros ;;
-  aarch64-apple-visionos-sim) triple=arm64-apple-xros1.0-simulator sdk=xrsimulator ;;
+  aarch64-apple-visionos) triple=arm64-apple-xros2.0 sdk=xros ;;
+  aarch64-apple-visionos-sim) triple=arm64-apple-xros2.0-simulator sdk=xrsimulator ;;
   *) echo "Unsupported Rust target: $target" >&2; exit 1 ;;
 esac
 root=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)

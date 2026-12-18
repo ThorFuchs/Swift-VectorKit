@@ -35,9 +35,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Install pinned Rust toolchain
         run: |
-          rustup toolchain install 1.94.1 --profile minimal
-          rustup default 1.94.1
-          rustup target add aarch64-apple-darwin x86_64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios
+          rustup toolchain install 1.95.0 --profile minimal
+          rustup default 1.95.0
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios \
+            aarch64-apple-visionos aarch64-apple-visionos-sim
           cargo fetch --manifest-path Rust/Cargo.toml --locked
       - name: Build the asset
         run: Scripts/make-release-asset.sh
@@ -47,6 +48,10 @@ jobs:
         run: >-
           xcodebuild build -scheme Swift-VectorKit -destination 'generic/platform=iOS'
           CODE_SIGNING_ALLOWED=NO
+      - name: Build for visionOS devices and the simulator against the asset
+        run: |
+          xcodebuild build -scheme Swift-VectorKit -destination 'generic/platform=visionOS' CODE_SIGNING_ALLOWED=NO
+          xcodebuild build -scheme Swift-VectorKit -destination 'generic/platform=visionOS Simulator' CODE_SIGNING_ALLOWED=NO
       - name: Summarize
         run: |
           {

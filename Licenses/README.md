@@ -18,5 +18,5 @@ Everything here also ships inside the bridge XCFramework, under
   The source is included as a conservative delivery path, as in Swift-Typst;
   see its [license evidence](https://github.com/ThorFuchs/Swift-Typst/tree/main/Notices)
   for the open question. This isn't a legal determination.
-- `RustToolchain-1.94.1/`: the copyright inventory and license texts of the
+- `RustToolchain-1.95.0/`: the copyright inventory and license texts of the
   Rust standard library, which is linked into the bridge.

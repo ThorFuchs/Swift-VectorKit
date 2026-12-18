@@ -19,8 +19,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Install pinned Rust toolchain
         run: |
-          rustup toolchain install 1.94.1 --profile minimal
-          rustup default 1.94.1
+          rustup toolchain install 1.95.0 --profile minimal
+          rustup default 1.95.0
           rustup target add aarch64-apple-darwin aarch64-apple-ios-sim aarch64-apple-ios
       - name: macOS (link and run)
         run: Spike/LinkProbe/probe.sh aarch64-apple-darwin arm64-apple-macos15.0 macosx run
