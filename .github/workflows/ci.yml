@@ -22,8 +22,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Install pinned Rust toolchain
         run: |
-          rustup toolchain install 1.94.1 --profile minimal --component clippy
-          rustup default 1.94.1
+          rustup toolchain install 1.95.0 --profile minimal --component clippy
+          rustup default 1.95.0
       - name: Test the bridge
         run: cargo test --manifest-path Rust/Cargo.toml --locked --release
       - name: Lint the bridge
@@ -55,8 +55,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Install pinned Rust toolchain
         run: |
-          rustup toolchain install 1.94.1 --profile minimal
-          rustup default 1.94.1
+          rustup toolchain install 1.95.0 --profile minimal
+          rustup default 1.95.0
           rustup target add aarch64-apple-darwin aarch64-apple-ios-sim
       - name: Build the XCFramework
         run: Scripts/build-xcframework.sh aarch64-apple-darwin aarch64-apple-ios-sim

@@ -6,11 +6,11 @@ against `main`.
 
 ## Set up
 
-Use macOS with Xcode 27.2 or newer (Swift 6.4) and Rust 1.94.1 with the Apple
+Use macOS with Xcode 27.2 or newer (Swift 6.4) and Rust 1.95.0 with the Apple
 targets you build.
 
 ```sh
-rustup toolchain install 1.94.1 && rustup default 1.94.1
+rustup toolchain install 1.95.0 && rustup default 1.95.0
 rustup target add aarch64-apple-darwin aarch64-apple-ios-sim
 Scripts/build-xcframework.sh aarch64-apple-darwin aarch64-apple-ios-sim
 swift test
