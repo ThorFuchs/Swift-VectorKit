@@ -7,8 +7,8 @@ import PackageDescription
 // Apps resolve the release asset below. Contributors build it locally with
 // `Scripts/build-xcframework.sh`; a local build in Artifacts/ takes precedence.
 // `Scripts/set-bridge-release.py` updates the release and checksum.
-let bridgeRelease = "bridge-v0.1.0"
-let bridgeChecksum = "f070cde8b59c82dbe66e0d8f7a247995ed74a3b41e1f0929561509160debfa7e"
+let bridgeRelease = "bridge-v0.2.0"
+let bridgeChecksum = "f5fed00b550efb9fd29021752826cb0790862b78182e4f1717ef3e9a5cf9e950"
 
 let localBridge = "Artifacts/CVectorKitBridge.xcframework"
 let bridge: Target = FileManager.default.fileExists(atPath: Context.packageDirectory + "/" + localBridge)
@@ -21,9 +21,7 @@ let bridge: Target = FileManager.default.fileExists(atPath: Context.packageDirec
 
 let package = Package(
     name: "Swift-VectorKit",
-    // visionOS needs Rust's standard library built from source (a tier 3 target);
-    // engine packages keep their WebKit PDF path there.
-    platforms: [.macOS(.v15), .iOS(.v18)],
+    platforms: [.macOS(.v15), .iOS(.v18), .visionOS(.v2)],
     products: [
         .library(name: "VectorKit", targets: ["VectorKit"]),
     ],

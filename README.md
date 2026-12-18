@@ -19,7 +19,7 @@ fonts.
 Add the package to `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.2.0"),
+.package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.3.0"),
 ```
 
 and the product `VectorKit` to your target. SwiftPM downloads the prebuilt
@@ -43,8 +43,7 @@ The first PDF in a process (the Mermaid flowchart, including loading the system 
 ## Requirements
 
 - Swift 6.4 tools and Xcode 27.2 or newer.
-- macOS 15 or iOS 18. visionOS follows with the next bridge release (see
-  [Building](#building)).
+- macOS 15, iOS 18 or visionOS 2.
 
 ## How it works
 
@@ -88,10 +87,10 @@ swift test
 cargo test --manifest-path Rust/Cargo.toml --release
 ```
 
-Supported platforms: macOS 15 and iOS 18 or later. Since Rust 1.95 visionOS
-(`aarch64-apple-visionos`, `-sim`) is a tier 2 Rust target with a prebuilt
-standard library, so `Scripts/build-xcframework.sh` builds it by default; the
-package declares visionOS once a bridge release carries those slices.
+Supported platforms: macOS 15, iOS 18 and visionOS 2 or later. Since Rust 1.95
+visionOS (`aarch64-apple-visionos`, `-sim`) is a tier 2 Rust target with a
+prebuilt standard library, so `Scripts/build-xcframework.sh` builds it by
+default, and bridge-v0.2.0 carries those slices.
 
 ## Releasing the bridge
 
