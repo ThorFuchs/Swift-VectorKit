@@ -120,6 +120,70 @@ fn system_aliases_use_the_sans_serif_font() {
     }
 }
 
+/// The fonts in `tests/fonts`, in order; the first is `sans-serif`.
+fn test_fonts(names: &[&str]) -> FontSet {
+    let mut builder = FontSetBuilder::new();
+    for name in names {
+        builder.add_file(format!("{}/tests/fonts/{name}", env!("CARGO_MANIFEST_DIR")).into());
+    }
+    assert!(builder.set_generic(Generic::SansSerif, 0));
+    builder.finish()
+}
+
+fn text_png(content: &str, attributes: &str, fonts: &FontSet) -> tiny_skia::Pixmap {
+    let svg = format!(r#"<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40"><text x="5" y="30" font-size="20" {attributes}>{content}</text></svg>"#);
+    assert!(render(svg.as_bytes(), fonts, &options(Format::Pdf)).is_ok());
+    tiny_skia::Pixmap::decode_png(&render(svg.as_bytes(), fonts, &options(Format::Png)).unwrap().data).unwrap()
+}
+
+const FAMILY: &str = "👩\u{200d}👩\u{200d}👧";
+
+#[test]
+fn fallback_uses_the_requested_weight() {
+    for order in [["Thin", "Regular", "Bold"], ["Bold", "Regular", "Thin"], ["Regular", "Thin", "Bold"]] {
+        let files = order.map(|weight| format!("Japanese-{weight}.otf"));
+        let fonts = test_fonts(&["Latin-Regular.otf", &files[0], &files[1], &files[2]]);
+        let mut renderings = Vec::new();
+        for weight in [100, 400, 700] {
+            let named = text_png("日本", &format!(r#"font-family="Test Japanese" font-weight="{weight}""#), &fonts);
+            let fallback = text_png("日本", &format!(r#"font-weight="{weight}""#), &fonts);
+            assert!(named == fallback, "{order:?}, weight {weight}");
+            renderings.push(fallback);
+        }
+        assert!(renderings[0] != renderings[1] && renderings[1] != renderings[2]);
+    }
+}
+
+#[test]
+fn combined_emoji_are_drawn_next_to_other_text() {
+    let fonts = test_fonts(&["Latin-Regular.otf", "Japanese-Regular.otf", "Emoji.ttf"]);
+    // The emoji alone always worked; other text must not change its pixels.
+    for emoji in [FAMILY, "🇯🇵", "🌳"] {
+        let alone = text_png(emoji, "", &fonts);
+        let end = (0..alone.width()).rev().find(|x| (0..alone.height()).any(|y| alone.pixel(*x, y).unwrap().alpha() > 0)).unwrap();
+        assert!(end > 30, "{emoji} wasn't drawn");
+        for other in ["ok", "日本", "日本 ok"] {
+            let label = text_png(&format!("{emoji} {other}"), "", &fonts);
+            let same = (0..=end).all(|x| (0..label.height()).all(|y| label.pixel(x, y) == alone.pixel(x, y)));
+            assert!(same, "{emoji} {other}");
+        }
+    }
+    // Characters after the emoji keep their own font.
+    let missing = test_fonts(&["Latin-Regular.otf", "Emoji.ttf"]);
+    let label = format!("{FAMILY} 日本");
+    assert!(text_png(&label, "", &fonts) != text_png(&label, "", &missing));
+}
+
+#[test]
+fn faces_without_readable_glyphs_are_skipped() {
+    let fonts = test_fonts(&["Latin-Regular.otf", "Unreadable.otf", "Compressed.ttf", "Japanese-Regular.otf"]);
+    assert_eq!(fonts.face_count(), 2);
+    let expected = text_png("日本", "", &test_fonts(&["Latin-Regular.otf", "Japanese-Regular.otf"]));
+    for family in ["sans-serif", "Test Unreadable", "Test Compressed"] {
+        assert!(text_png("日本", &format!(r#"font-family="{family}""#), &fonts) == expected, "{family}");
+    }
+}
+
 fn base64(data: &[u8]) -> String {
     const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     let mut out = String::new();

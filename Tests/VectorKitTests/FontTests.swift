@@ -40,7 +40,7 @@ import Testing
 
     @Test func fontsBuiltFromTablesMatchFontFiles() throws {
         // The path used when a font file isn't readable in the sandbox.
-        let tables = VectorFontSet.coreText(sansSerif: nil, serif: "Times New Roman", monospace: "Menlo", families: [], readFiles: false)
+        let tables = VectorFontSet.coreText(sansSerif: nil, serif: "Times New Roman", monospace: "Menlo", families: [], fallbacks: false, readFiles: false)
         #expect(tables.faceCount > 0)
         let renderer = VectorRenderer(fonts: tables)
         let pdf = try renderer.pdf(from: text("Weekly sales"))
@@ -49,6 +49,71 @@ import Testing
         let fromFiles = try inkCoverage(VectorRenderer().png(from: text("Weekly sales")).data)
         #expect(abs(fromTables - fromFiles) < fromFiles * 0.05, "tables \(fromTables), files \(fromFiles)")
     }
+
+    /// Characters without a font all become the same box, so two different words would look alike.
+    @Test func systemSetHasGlyphsForEveryScript() throws {
+        let renderer = VectorRenderer()
+        for (name, first, second) in [
+            ("japanese", "日本", "図木"), ("korean", "한국", "나무"), ("arabic", "شجرة", "رسمة"), ("hebrew", "עץ", "גן"),
+        ] {
+            let image = try renderer.png(from: text(first)).data
+            Fixtures.save(image, as: "script-\(name).png")
+            #expect(try inkCoverage(image) > 0.003, "\(name)")
+            #expect(try image != renderer.png(from: text(second)).data, "\(name)")
+        }
+        #expect(pdfText(try renderer.pdf(from: text("日本語")).data).contains("日本語"))
+        let boxes = VectorRenderer(fonts: .coreText(families: [], fallbacks: false))
+        #expect(try boxes.png(from: text("日本")).data == boxes.png(from: text("図木")).data)
+    }
+
+    @Test func fallbackGlyphsFollowTheWeight() throws {
+        let renderer = VectorRenderer()
+        func ink(_ weight: Int) throws -> Double {
+            let image = try renderer.png(from: text("日本語テキスト", weight: weight)).data
+            Fixtures.save(image, as: "japanese-\(weight).png")
+            return try inkCoverage(image)
+        }
+        let regular = try ink(400), bold = try ink(700)
+        #expect(bold > regular * 1.15, "regular \(regular), bold \(bold)")
+        #if os(macOS)
+        // Other systems don't install the thin weights.
+        let thin = try ink(100)
+        #expect(regular > thin * 1.15, "thin \(thin), regular \(regular)")
+        #endif
+    }
+
+    #if os(macOS)
+    @Test func combinedEmojiAreDrawnNextToOtherText() throws {
+        let renderer = VectorRenderer()
+        for (name, emoji) in [("family", "👩‍👩‍👧"), ("flag", "🇯🇵"), ("skin", "👍🏽"), ("tree", "🌳")] {
+            // The emoji alone always worked; other text must not change its pixels.
+            let alone = try columns(renderer.png(from: text(emoji)).data)
+            let end = try #require(alone.lastIndex { $0.contains { $0 != 0 } })
+            #expect(end > 20, "\(name) wasn't drawn")
+            for other in ["emoji", "日本"] {
+                let image = try renderer.png(from: text("\(emoji) \(other)")).data
+                Fixtures.save(image, as: "emoji-\(name)-\(other == "emoji" ? "latin" : "japanese").png")
+                #expect(try Array(columns(image)[...end]) == Array(alone[...end]), "\(name) \(other)")
+            }
+        }
+    }
+
+    @Test func pingFangTextIsDrawnWithAnotherFont() throws {
+        let renderer = VectorRenderer(fonts: .coreText(families: ["PingFang SC", "PingFang TC"]))
+        for (family, word) in [("PingFang SC", "简体汉语"), ("PingFang TC", "繁體漢語")] {
+            let image = try renderer.png(from: text(word, family: family)).data
+            Fixtures.save(image, as: "\(family).png")
+            #expect(try inkCoverage(image) > 0.01, "\(family)")
+        }
+    }
+    #else
+    /// The emoji font of iOS holds its images in a format the bridge can't read.
+    @Test func emojiBecomeBoxesInsteadOfGaps() throws {
+        let renderer = VectorRenderer()
+        #expect(try inkCoverage(renderer.png(from: text("🌳")).data) > 0)
+        #expect(try inkCoverage(renderer.png(from: text("👩‍👩‍👧 日本")).data) > inkCoverage(renderer.png(from: text("日本")).data))
+    }
+    #endif
 
     @Test func fontDataSets() throws {
         let font = try #require(CTFontCreateUIFontForLanguage(.system, 12, nil))

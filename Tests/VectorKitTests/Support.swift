@@ -30,8 +30,8 @@ func pdfText(_ data: Data) -> String {
     PDFDocument(data: data)?.page(at: 0)?.string ?? ""
 }
 
-/// The share of pixels with alpha above one half.
-func inkCoverage(_ png: Data) throws -> Double {
+/// The RGBA pixels of an image, row by row.
+private func rgba(_ png: Data) throws -> (pixels: [UInt8], width: Int, height: Int) {
     let source = try #require(CGImageSourceCreateWithData(png as CFData, nil))
     let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
     let (width, height) = (image.width, image.height)
@@ -45,6 +45,18 @@ func inkCoverage(_ png: Data) throws -> Double {
         return true
     }
     try #require(drawn)
+    return (pixels, width, height)
+}
+
+/// The RGBA bytes of each pixel column, from left to right.
+func columns(_ png: Data) throws -> [[UInt8]] {
+    let (pixels, width, height) = try rgba(png)
+    return (0..<width).map { x in (0..<height).flatMap { y in pixels[((y * width + x) * 4)..<((y * width + x) * 4 + 4)] } }
+}
+
+/// The share of pixels with alpha above one half.
+func inkCoverage(_ png: Data) throws -> Double {
+    let (pixels, width, height) = try rgba(png)
     let inked = stride(from: 3, to: pixels.count, by: 4).reduce(0) { $0 + (pixels[$1] > 127 ? 1 : 0) }
     return Double(inked) / Double(width * height)
 }

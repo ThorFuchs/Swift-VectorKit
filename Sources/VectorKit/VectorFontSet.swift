@@ -14,7 +14,11 @@ import Foundation
 /// families `sans-serif`, `serif` and `monospace` map to the fonts chosen when
 /// the set is created; `-apple-system`, `system-ui` and `BlinkMacSystemFont`
 /// mean `sans-serif`. Text whose family isn't in the set uses `sans-serif`, and
-/// characters missing from a font fall back to any font in the set that has them.
+/// characters missing from a font fall back to the first family in the set that
+/// has them, in the weight closest to the text's. Sets from CoreText include the
+/// system's fallback families, for example for Japanese and emoji. Fonts without
+/// glyphs in a readable format, such as PingFang, are left out. That includes the
+/// emoji font of iOS, where emoji therefore become boxes.
 public final class VectorFontSet: @unchecked Sendable {
     // The Rust font set is immutable after creation and safe to use from any thread.
     let handle: OpaquePointer
@@ -27,7 +31,7 @@ public final class VectorFontSet: @unchecked Sendable {
     /// Font files are identified by path, size and modification date, font data by its digest.
     public let identity: String
 
-    /// The system font for `sans-serif`, plus ``commonFamilies``, from CoreText.
+    /// The system font for `sans-serif`, plus ``commonFamilies`` and the system's fallback families, from CoreText.
     public static let system: VectorFontSet = coreText()
 
     /// Families often named by web content and diagram engines.
@@ -66,20 +70,26 @@ public final class VectorFontSet: @unchecked Sendable {
     ///   - serif: The family for `serif`.
     ///   - monospace: The family for `monospace`.
     ///   - families: More families to include, matched by name.
+    ///   - fallbacks: Whether to add the families the system uses for characters missing from the
+    ///     others, such as Japanese, Arabic or emoji. Without them, those characters become boxes.
     /// - Returns: A font set with every face found; families that aren't installed are skipped.
     public static func coreText(
         sansSerif: String? = nil, serif: String = "Times New Roman", monospace: String = "Menlo",
-        families: [String] = commonFamilies
+        families: [String] = commonFamilies, fallbacks: Bool = true
     ) -> VectorFontSet {
-        coreText(sansSerif: sansSerif, serif: serif, monospace: monospace, families: families, readFiles: true)
+        coreText(
+            sansSerif: sansSerif, serif: serif, monospace: monospace, families: families, fallbacks: fallbacks, readFiles: true
+        )
     }
 
     /// `readFiles: false` builds every font from its tables, the fallback used when a file can't be read.
-    static func coreText(sansSerif: String?, serif: String, monospace: String, families: [String], readFiles: Bool) -> VectorFontSet {
+    static func coreText(
+        sansSerif: String?, serif: String, monospace: String, families: [String], fallbacks: Bool, readFiles: Bool
+    ) -> VectorFontSet {
         var sources: [Source] = []
         var seen = Set<URL>()
         // Adds the faces of `fonts`; returns the index of the first source added.
-        func add(_ fonts: [CTFont]) -> Int? {
+        func add(_ fonts: [CTFont], filesOnly: Bool = false) -> Int? {
             var first: Int?
             for font in fonts {
                 let url = CTFontCopyAttribute(font, kCTFontURLAttribute) as? URL
@@ -87,6 +97,8 @@ public final class VectorFontSet: @unchecked Sendable {
                 if let url { seen.insert(url) }
                 let source: Source? = if readFiles, let url, FileManager.default.isReadableFile(atPath: url.path) {
                     .file(url)
+                } else if filesOnly {
+                    nil
                 } else {
                     FontTables.data(for: font).map(Source.data)
                 }
@@ -105,11 +117,28 @@ public final class VectorFontSet: @unchecked Sendable {
         let serifIndex = add(fonts(family: serif))
         let monoIndex = add(fonts(family: monospace))
         for family in families { _ = add(fonts(family: family)) }
+        if fallbacks {
+            // Mapped files only: rebuilding this many fonts, emoji among them, would take a lot of memory.
+            for font in fallbackFonts() { _ = add([font] + Self.fonts(family: CTFontCopyFamilyName(font) as String), filesOnly: true) }
+            for family in readableChineseAndJapanese { _ = add(fonts(family: family), filesOnly: true) }
+        }
         // Building from known-good system fonts only fails if Rust can't allocate.
         guard let built = build(sources: sources, generics: [sansIndex, serifIndex, monoIndex]) else {
             preconditionFailure("Couldn't create the CoreText font set")
         }
         return VectorFontSet(handle: built.handle, faceCount: built.faceCount, identity: built.identity)
+    }
+
+    /// Stand-ins for PingFang, whose outline format the Rust bridge can't read.
+    private static let readableChineseAndJapanese = ["Hiragino Sans", "Hiragino Sans GB", "Heiti TC", "Heiti SC"]
+
+    /// One font of each family the system falls back to, in its order for the user's languages.
+    ///
+    /// Helvetica Neue lists families that can be looked up by name; the system font's are private.
+    private static func fallbackFonts() -> [CTFont] {
+        let base = CTFontCreateWithName("Helvetica Neue" as CFString, 12, nil)
+        let descriptors = CTFontCopyDefaultCascadeListForLanguages(base, nil) as? [CTFontDescriptor] ?? []
+        return descriptors.map { CTFontCreateWithFontDescriptor($0, 12, nil) }
     }
 
     /// Every face of an installed family.

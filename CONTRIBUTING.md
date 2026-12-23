@@ -37,7 +37,8 @@ license gate; see the [workflow](.github/workflows/ci.yml).
 - Adopt a dependency version only after it has been public for two weeks.
   `Scripts/check-dependency-age.py` checks `Rust/Cargo.lock` in CI, and
   Dependabot waits as long. usvg, resvg, krilla and krilla-svg are updated
-  together by hand, because usvg must match the version krilla-svg uses.
+  together by hand, because usvg must match the version krilla-svg uses. The
+  bridge builds a patched copy of usvg; see `Rust/vendor/README.md`.
 - Add an entry to [CHANGELOG.md](CHANGELOG.md).
 
 ## Licensing and conduct

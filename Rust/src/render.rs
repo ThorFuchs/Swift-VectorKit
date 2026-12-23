@@ -156,28 +156,51 @@ fn font_resolver() -> FontResolver<'static> {
                 })
                 .collect();
             families.push(fontdb::Family::SansSerif);
-            let stretch = match font.stretch() {
-                FontStretch::UltraCondensed => fontdb::Stretch::UltraCondensed,
-                FontStretch::ExtraCondensed => fontdb::Stretch::ExtraCondensed,
-                FontStretch::Condensed => fontdb::Stretch::Condensed,
-                FontStretch::SemiCondensed => fontdb::Stretch::SemiCondensed,
-                FontStretch::Normal => fontdb::Stretch::Normal,
-                FontStretch::SemiExpanded => fontdb::Stretch::SemiExpanded,
-                FontStretch::Expanded => fontdb::Stretch::Expanded,
-                FontStretch::ExtraExpanded => fontdb::Stretch::ExtraExpanded,
-                FontStretch::UltraExpanded => fontdb::Stretch::UltraExpanded,
-            };
-            let style = match font.style() {
-                FontStyle::Normal => fontdb::Style::Normal,
-                FontStyle::Italic => fontdb::Style::Italic,
-                FontStyle::Oblique => fontdb::Style::Oblique,
-            };
-            let query = fontdb::Query { families: &families, weight: fontdb::Weight(font.weight()), stretch, style };
+            let (weight, stretch, style) = traits(font);
+            let query = fontdb::Query { families: &families, weight, stretch, style };
             let found: Option<ID> = db.query(&query);
             found
         }),
-        select_fallback: FontResolver::default_fallback_selector(),
+        select_fallback: Box::new(|c, font, used, db| fallback(c, font, used, db)),
     }
+}
+
+/// The weight, stretch and style an element asks for.
+fn traits(font: &usvg::Font) -> (fontdb::Weight, fontdb::Stretch, fontdb::Style) {
+    let stretch = match font.stretch() {
+        FontStretch::UltraCondensed => fontdb::Stretch::UltraCondensed,
+        FontStretch::ExtraCondensed => fontdb::Stretch::ExtraCondensed,
+        FontStretch::Condensed => fontdb::Stretch::Condensed,
+        FontStretch::SemiCondensed => fontdb::Stretch::SemiCondensed,
+        FontStretch::Normal => fontdb::Stretch::Normal,
+        FontStretch::SemiExpanded => fontdb::Stretch::SemiExpanded,
+        FontStretch::Expanded => fontdb::Stretch::Expanded,
+        FontStretch::ExtraExpanded => fontdb::Stretch::ExtraExpanded,
+        FontStretch::UltraExpanded => fontdb::Stretch::UltraExpanded,
+    };
+    let style = match font.style() {
+        FontStyle::Normal => fontdb::Style::Normal,
+        FontStyle::Italic => fontdb::Style::Italic,
+        FontStyle::Oblique => fontdb::Style::Oblique,
+    };
+    (fontdb::Weight(font.weight()), stretch, style)
+}
+
+/// The font for a character the fonts in `used` don't have: the first family in
+/// the set with that character, in its face closest to the requested font.
+/// usvg's default takes the first face, whatever its weight.
+fn fallback(c: char, font: &usvg::Font, used: &[ID], db: &Database) -> Option<ID> {
+    let usable = |id: ID| {
+        !used.contains(&id)
+            && db.with_face_data(id, |data, index| {
+                ttf_parser::Face::parse(data, index).is_ok_and(|face| face.glyph_index(c).is_some())
+            }) == Some(true)
+    };
+    let first = db.faces().find(|face| usable(face.id))?;
+    let (weight, stretch, style) = traits(font);
+    let families = [fontdb::Family::Name(&first.families.first()?.0)];
+    let closest = db.query(&fontdb::Query { families: &families, weight, stretch, style });
+    closest.filter(|id| usable(*id)).or(Some(first.id))
 }
 
 /// Embedded raster images only: no file paths, URLs or nested SVG documents.
