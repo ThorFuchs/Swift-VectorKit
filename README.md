@@ -54,7 +54,7 @@ The first PDF in a process (the Mermaid flowchart, including loading the system 
   Rust libraries such as the Swift-Typst bridge
   ([why](Spike/LinkProbe/README.md)).
 - Fonts come from CoreText: the system font for `sans-serif`, common families
-  by name, the system's fallback families for other scripts and, on macOS,
+  by name, the system's fallback families for other scripts and
   emoji, and `-apple-system`/`system-ui` mapped to the system font.
 - `SVGFlattener` turns SVG rendered in WebKit, with HTML labels in
   `<foreignObject>`, into static SVG at the browser's exact layout

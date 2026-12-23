@@ -70,13 +70,6 @@ jobs:
         run: swift test -c release
       - name: Measure release rendering time
         run: SWIFT_VECTORKIT_BENCHMARK=1 swift test -c release --filter RenderBenchmark
-      - name: Keep the renderings for review
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: renderings-macos
-          path: ${{ runner.temp }}/renderings
-          if-no-files-found: ignore
       - name: Test iOS simulator
         timeout-minutes: 15
         run: |
@@ -93,9 +86,17 @@ jobs:
           ' "$simulator")
           if [ "$state" != Booted ]; then xcrun simctl boot "$simulator"; fi
           xcrun simctl bootstatus "$simulator" -b
-          xcodebuild test -scheme Swift-VectorKit \
+          # xcodebuild passes the variable to the tests without its prefix.
+          TEST_RUNNER_VECTORKIT_TEST_OUTPUT="$RUNNER_TEMP/renderings/ios" xcodebuild test -scheme Swift-VectorKit \
             -destination "platform=iOS Simulator,id=$simulator" \
             -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO
+      - name: Keep the renderings for review
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: renderings
+          path: ${{ runner.temp }}/renderings
+          if-no-files-found: ignore
       - name: Build for the visionOS Simulator
         run: |
           xcodebuild build -scheme Swift-VectorKit \

@@ -82,19 +82,39 @@ import Testing
         #endif
     }
 
-    #if os(macOS)
     @Test func combinedEmojiAreDrawnNextToOtherText() throws {
         let renderer = VectorRenderer()
+        let boxes = VectorRenderer(fonts: .coreText(fallbacks: false))
         for (name, emoji) in [("family", "👩‍👩‍👧"), ("flag", "🇯🇵"), ("skin", "👍🏽"), ("tree", "🌳")] {
             // The emoji alone always worked; other text must not change its pixels.
             let alone = try columns(renderer.png(from: text(emoji)).data)
             let end = try #require(alone.lastIndex { $0.contains { $0 != 0 } })
             #expect(end > 20, "\(name) wasn't drawn")
+            #expect(try alone != columns(boxes.png(from: text(emoji)).data), "\(name) is a box")
+            let references = emoji.unicodeScalars.map { "&#x\(String($0.value, radix: 16));" }.joined()
+            #expect(try columns(renderer.png(from: text(references)).data) == alone, "\(name) as character references")
+            Fixtures.save(try renderer.pdf(from: text("\(emoji) emoji")).data, as: "emoji-\(name).pdf")
             for other in ["emoji", "日本"] {
                 let image = try renderer.png(from: text("\(emoji) \(other)")).data
                 Fixtures.save(image, as: "emoji-\(name)-\(other == "emoji" ? "latin" : "japanese").png")
                 #expect(try Array(columns(image)[...end]) == Array(alone[...end]), "\(name) \(other)")
             }
+        }
+    }
+
+    #if os(macOS)
+    /// iOS always draws emoji this way; here the font's own images are there to compare with.
+    @Test func redrawnEmojiMatchTheFont() throws {
+        let redrawn = VectorRenderer(fonts: .coreText(
+            sansSerif: nil, serif: "Times New Roman", monospace: "Menlo", families: [], fallbacks: true, readFiles: true, redrawEmoji: true
+        ))
+        for (name, emoji) in [("family", "👩‍👩‍👧"), ("flag", "🇯🇵"), ("skin", "👍🏽"), ("tree", "🌳"), ("keycap", "1️⃣")] {
+            let image = try redrawn.png(from: text("\(emoji) emoji")).data
+            Fixtures.save(image, as: "redrawn-\(name).png")
+            let pixels = try columns(image).joined(), original = try columns(VectorRenderer().png(from: text("\(emoji) emoji")).data).joined()
+            let difference = zip(pixels, original).reduce(0.0) { $0 + abs(Double($1.0) - Double($1.1)) } / Double(255 * original.count)
+            print("Redrawn emoji \(name): mean difference \(difference)")
+            #expect(difference < 0.002, "\(name)")
         }
     }
 
@@ -105,13 +125,6 @@ import Testing
             Fixtures.save(image, as: "\(family).png")
             #expect(try inkCoverage(image) > 0.01, "\(family)")
         }
-    }
-    #else
-    /// The emoji font of iOS holds its images in a format the bridge can't read.
-    @Test func emojiBecomeBoxesInsteadOfGaps() throws {
-        let renderer = VectorRenderer()
-        #expect(try inkCoverage(renderer.png(from: text("🌳")).data) > 0)
-        #expect(try inkCoverage(renderer.png(from: text("👩‍👩‍👧 日本")).data) > inkCoverage(renderer.png(from: text("日本")).data))
     }
     #endif
 

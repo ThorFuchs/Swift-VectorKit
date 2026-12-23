@@ -3,6 +3,7 @@ import CoreText
 import CryptoKit
 import CVectorKitBridge
 import Foundation
+import Synchronization
 
 /// The fonts available to text in an SVG.
 ///
@@ -17,8 +18,9 @@ import Foundation
 /// characters missing from a font fall back to the first family in the set that
 /// has them, in the weight closest to the text's. Sets from CoreText include the
 /// system's fallback families, for example for Japanese and emoji. Fonts without
-/// glyphs in a readable format, such as PingFang, are left out. That includes the
-/// emoji font of iOS, where emoji therefore become boxes.
+/// glyphs in a readable format, such as PingFang, are left out. The emoji font of
+/// iOS is one of them; CoreText draws its emoji as images of 160 pixels per em or
+/// the font's largest size.
 public final class VectorFontSet: @unchecked Sendable {
     // The Rust font set is immutable after creation and safe to use from any thread.
     let handle: OpaquePointer
@@ -83,11 +85,14 @@ public final class VectorFontSet: @unchecked Sendable {
     }
 
     /// `readFiles: false` builds every font from its tables, the fallback used when a file can't be read.
+    /// `redrawEmoji: true` replaces the emoji images even if the bridge can read them.
     static func coreText(
-        sansSerif: String?, serif: String, monospace: String, families: [String], fallbacks: Bool, readFiles: Bool
+        sansSerif: String?, serif: String, monospace: String, families: [String], fallbacks: Bool, readFiles: Bool,
+        redrawEmoji: Bool = false
     ) -> VectorFontSet {
         var sources: [Source] = []
         var seen = Set<URL>()
+        var emoji: (font: EmojiFont, index: Int)?
         // Adds the faces of `fonts`; returns the index of the first source added.
         func add(_ fonts: [CTFont], filesOnly: Bool = false) -> Int? {
             var first: Int?
@@ -103,6 +108,7 @@ public final class VectorFontSet: @unchecked Sendable {
                     FontTables.data(for: font).map(Source.data)
                 }
                 guard let source else { continue }
+                if emoji == nil, let replaced = EmojiFont(replacing: font, always: redrawEmoji) { emoji = (replaced, sources.count) }
                 sources.append(source)
                 first = first ?? sources.count - 1
             }
@@ -126,7 +132,10 @@ public final class VectorFontSet: @unchecked Sendable {
         guard let built = build(sources: sources, generics: [sansIndex, serifIndex, monoIndex]) else {
             preconditionFailure("Couldn't create the CoreText font set")
         }
-        return VectorFontSet(handle: built.handle, faceCount: built.faceCount, identity: built.identity)
+        return VectorFontSet(
+            handle: built.handle, faceCount: built.faceCount, identity: built.identity,
+            emoji: emoji.map { Emoji(font: $0.font, index: $0.index, sources: sources, generics: [sansIndex, serifIndex, monoIndex]) }
+        )
     }
 
     /// Stand-ins for PingFang, whose outline format the Rust bridge can't read.
@@ -153,8 +162,50 @@ public final class VectorFontSet: @unchecked Sendable {
         case data(Data)
     }
 
-    private init(handle: OpaquePointer, faceCount: Int, identity: String) {
+    /// What it takes to add emoji images to the set; see ``EmojiFont``.
+    private final class Emoji {
+        let font: EmojiFont
+        /// The index of the original font in `sources`.
+        let index: Int
+        let sources: [Source]
+        let generics: [Int?]
+        let latest = Mutex<(glyphs: Set<CGGlyph>, set: VectorFontSet)?>(nil)
+
+        init(font: EmojiFont, index: Int, sources: [Source], generics: [Int?]) {
+            self.font = font
+            self.index = index
+            self.sources = sources
+            self.generics = generics
+        }
+    }
+
+    private let emoji: Emoji?
+
+    /// The set to render `svg` with: this one, or one with images for the emoji in `svg`.
+    ///
+    /// The latest such set is kept and reused while it has every emoji needed.
+    func prepared(for svg: String) -> VectorFontSet {
+        guard let emoji else { return self }
+        let needed = emoji.font.glyphs(for: EmojiFont.candidates(in: svg))
+        guard !needed.isEmpty else { return self }
+        return emoji.latest.withLock { latest in
+            if let latest, needed.isSubset(of: latest.glyphs) { return latest.set }
+            // Grow the set, so that documents with different emoji don't take turns
+            // rebuilding it, but not without bound: an image takes about 20 KB.
+            var glyphs = needed.union(latest?.glyphs ?? [])
+            if glyphs.count > 500 { glyphs = needed }
+            var sources = emoji.sources
+            sources[emoji.index] = .data(emoji.font.data(for: glyphs))
+            guard let built = Self.build(sources: sources, generics: emoji.generics) else { return self }
+            let set = VectorFontSet(handle: built.handle, faceCount: built.faceCount, identity: identity)
+            latest = (glyphs, set)
+            return set
+        }
+    }
+
+    private init(handle: OpaquePointer, faceCount: Int, identity: String, emoji: Emoji? = nil) {
         self.handle = handle
+        self.emoji = emoji
         self.faceCount = faceCount
         self.identity = identity
     }
@@ -197,33 +248,38 @@ extension Sequence where Element == UInt8 {
 /// Rebuilds an SFNT font file from the tables CoreText exposes.
 enum FontTables {
     static func data(for font: CTFont) -> Data? {
-        guard let array = CTFontCopyAvailableTables(font, []) else { return nil }
+        let tables = tables(of: font)
+        return tables.isEmpty ? nil : file(tables)
+    }
+
+    static func tables(of font: CTFont, except excluded: Set<UInt32> = []) -> [(tag: UInt32, data: Data)] {
+        guard let array = CTFontCopyAvailableTables(font, []) else { return [] }
         // The array holds table tags as pointer-sized integers, not objects.
         let tags = (0..<CFArrayGetCount(array)).map { UInt32(truncatingIfNeeded: Int(bitPattern: CFArrayGetValueAtIndex(array, $0))) }
-        var tables: [(tag: UInt32, data: Data)] = []
-        for tag in tags.sorted() {
-            guard let table = CTFontCopyTable(font, tag, []) as Data? else { continue }
-            tables.append((tag, table))
+        return tags.filter { !excluded.contains($0) }.compactMap { tag in
+            (CTFontCopyTable(font, tag, []) as Data?).map { (tag, $0) }
         }
-        guard !tables.isEmpty else { return nil }
+    }
+
+    /// An SFNT file with `tables`.
+    static func file(_ tables: [(tag: UInt32, data: Data)]) -> Data {
+        let tables = tables.sorted { $0.tag < $1.tag }
         let cff = tables.contains { $0.tag == fourCC("CFF ") || $0.tag == fourCC("CFF2") }
         var output = Data()
-        func append32(_ value: UInt32) { withUnsafeBytes(of: value.bigEndian) { output.append(contentsOf: $0) } }
-        func append16(_ value: UInt16) { withUnsafeBytes(of: value.bigEndian) { output.append(contentsOf: $0) } }
         let count = UInt16(tables.count)
         var power = UInt16(1), log2 = UInt16(0)
         while power * 2 <= count { power *= 2; log2 += 1 }
-        append32(cff ? fourCC("OTTO") : 0x0001_0000)
-        append16(count)
-        append16(power * 16)
-        append16(log2)
-        append16(count * 16 - power * 16)
+        output.append(bigEndian: cff ? fourCC("OTTO") : 0x0001_0000)
+        output.append(bigEndian: count)
+        output.append(bigEndian: power * 16)
+        output.append(bigEndian: log2)
+        output.append(bigEndian: count * 16 - power * 16)
         var offset = UInt32(12 + 16 * tables.count)
         for table in tables {
-            append32(table.tag)
-            append32(checksum(table.data))
-            append32(offset)
-            append32(UInt32(table.data.count))
+            output.append(bigEndian: table.tag)
+            output.append(bigEndian: checksum(table.data))
+            output.append(bigEndian: offset)
+            output.append(bigEndian: UInt32(table.data.count))
             offset += UInt32((table.data.count + 3) & ~3)
         }
         for table in tables {
