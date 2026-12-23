@@ -91,7 +91,7 @@ public struct VectorRenderer: Sendable {
             format: format, scale: Float(scale), maximum_pixels: UInt64(Self.maximumPixelCount),
             maximum_nodes: UInt32(Self.maximumNodeCount), embed_text: embedsText, filter_scale: Float(filterScale)
         )
-        let fonts = fonts
+        let fonts = fonts.prepared(for: svg)
         let handle = withExtendedLifetime(fonts) {
             svg.withUTF8 { vk_render($0.baseAddress, $0.count, fonts.handle, options) }
         }
