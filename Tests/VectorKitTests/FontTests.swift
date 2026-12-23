@@ -82,6 +82,7 @@ import Testing
         #endif
     }
 
+    #if os(macOS)
     @Test func combinedEmojiAreDrawnNextToOtherText() throws {
         let renderer = VectorRenderer()
         for (name, emoji) in [("family", "👩‍👩‍👧"), ("flag", "🇯🇵"), ("skin", "👍🏽"), ("tree", "🌳")] {
@@ -97,7 +98,6 @@ import Testing
         }
     }
 
-    #if os(macOS)
     @Test func pingFangTextIsDrawnWithAnotherFont() throws {
         let renderer = VectorRenderer(fonts: .coreText(families: ["PingFang SC", "PingFang TC"]))
         for (family, word) in [("PingFang SC", "简体汉语"), ("PingFang TC", "繁體漢語")] {
@@ -105,6 +105,13 @@ import Testing
             Fixtures.save(image, as: "\(family).png")
             #expect(try inkCoverage(image) > 0.01, "\(family)")
         }
+    }
+    #else
+    /// The emoji font of iOS holds its images in a format the bridge can't read.
+    @Test func emojiBecomeBoxesInsteadOfGaps() throws {
+        let renderer = VectorRenderer()
+        #expect(try inkCoverage(renderer.png(from: text("🌳")).data) > 0)
+        #expect(try inkCoverage(renderer.png(from: text("👩‍👩‍👧 日本")).data) > inkCoverage(renderer.png(from: text("日本")).data))
     }
     #endif
 

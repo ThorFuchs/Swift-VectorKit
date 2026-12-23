@@ -17,7 +17,8 @@ import Foundation
 /// characters missing from a font fall back to the first family in the set that
 /// has them, in the weight closest to the text's. Sets from CoreText include the
 /// system's fallback families, for example for Japanese and emoji. Fonts without
-/// glyphs in a readable format, such as PingFang, are left out.
+/// glyphs in a readable format, such as PingFang, are left out. That includes the
+/// emoji font of iOS, where emoji therefore become boxes.
 public final class VectorFontSet: @unchecked Sendable {
     // The Rust font set is immutable after creation and safe to use from any thread.
     let handle: OpaquePointer

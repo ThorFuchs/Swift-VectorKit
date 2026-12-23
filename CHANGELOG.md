@@ -14,6 +14,8 @@ These need a bridge release after bridge-v0.2.0.
   for only the named families.
 - Fonts whose glyphs can't be read, such as PingFang with its `hvgl` outlines,
   are left out and replaced by another font. Before, their text was blank.
+- Known limit: emoji are boxes on iOS, whose emoji font holds images in a
+  format the bridge can't read.
 
 ## 0.3.0 (2026-12-18)
 

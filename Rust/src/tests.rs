@@ -176,10 +176,10 @@ fn combined_emoji_are_drawn_next_to_other_text() {
 
 #[test]
 fn faces_without_readable_glyphs_are_skipped() {
-    let fonts = test_fonts(&["Latin-Regular.otf", "Unreadable.otf", "Japanese-Regular.otf"]);
+    let fonts = test_fonts(&["Latin-Regular.otf", "Unreadable.otf", "Compressed.ttf", "Japanese-Regular.otf"]);
     assert_eq!(fonts.face_count(), 2);
     let expected = text_png("日本", "", &test_fonts(&["Latin-Regular.otf", "Japanese-Regular.otf"]));
-    for family in ["sans-serif", "Test Unreadable"] {
+    for family in ["sans-serif", "Test Unreadable", "Test Compressed"] {
         assert!(text_png("日本", &format!(r#"font-family="{family}""#), &fonts) == expected, "{family}");
     }
 }

@@ -125,14 +125,19 @@ impl FontSetBuilder {
 }
 
 /// Whether the face has glyphs in a format the renderers read. Apple's `hvgl`
-/// outlines, as in PingFang, aren't one.
+/// outlines, as in PingFang, and the `emjc` images of the iOS emoji font aren't.
 fn is_drawable(data: &[u8], index: u32) -> bool {
     let Ok(face) = ttf_parser::Face::parse(data, index) else { return false };
     let tables = face.tables();
+    if let Some(sbix) = tables.sbix {
+        // The outlines of such a font are often empty placeholders.
+        return sbix.strikes.into_iter().any(|strike| {
+            (0..face.number_of_glyphs()).any(|glyph| strike.get(ttf_parser::GlyphId(glyph)).is_some())
+        });
+    }
     tables.glyf.is_some()
         || tables.cff.is_some()
         || tables.cff2.is_some()
-        || tables.sbix.is_some()
         || tables.cbdt.is_some()
         || tables.colr.is_some()
         || tables.svg.is_some()
