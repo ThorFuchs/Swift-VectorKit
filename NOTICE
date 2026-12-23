@@ -6,3 +6,5 @@ prebuilt Rust bridge: usvg, resvg and tiny-skia (linebender), krilla and
 krilla-svg (Laurenz Stampfl), the Rust standard library, and the crates listed
 in THIRD-PARTY.md. Their licenses and notices are in Licenses/ and inside the
 bridge XCFramework.
+
+usvg is a modified copy; Rust/vendor/README.md describes the changes.

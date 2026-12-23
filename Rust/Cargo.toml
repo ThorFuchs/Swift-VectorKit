@@ -17,6 +17,12 @@ krilla = "=0.8.2"
 krilla-svg = "=0.8.1"
 usvg = { version = "=0.47.0", default-features = false, features = ["text", "memmap-fonts"] }
 resvg = { version = "=0.47.0", default-features = false, features = ["text", "memmap-fonts", "raster-images"] }
+# Only to read glyph coverage; the version usvg uses.
+ttf-parser = "=0.25.1"
+
+# usvg with working fallback for combined emoji; see vendor/README.md.
+[patch.crates-io]
+usvg = { path = "vendor/usvg" }
 
 # The release profile of the Swift-Typst bridge: fat LTO and one codegen unit
 # keep the archive small; unwinding stays enabled because every FFI entry point

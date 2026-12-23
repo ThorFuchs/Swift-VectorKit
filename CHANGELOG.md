@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+These need a bridge release after bridge-v0.2.0.
+
+- Combined emoji, flags and skin tones are drawn next to other text. Before,
+  such a label kept boxes for every character missing from its font. The bridge
+  builds usvg 0.47 with a patched font fallback; see `Rust/vendor/README.md`.
+- Fallback glyphs use the weight closest to the text's. Before, Japanese could
+  come out hairline thin, and bold had no effect.
+- `VectorFontSet.system` and `coreText(...)` include the system's fallback
+  families, for example for Japanese, Korean and emoji. Pass `fallbacks: false`
+  for only the named families.
+- Fonts whose glyphs can't be read, such as PingFang with its `hvgl` outlines,
+  are left out and replaced by another font. Before, their text was blank.
+
 ## 0.3.0 (2026-12-18)
 
 - visionOS 2 or later is supported. `Package.swift` points at the
