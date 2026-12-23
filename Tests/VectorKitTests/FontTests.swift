@@ -87,7 +87,12 @@ import Testing
         let boxes = VectorRenderer(fonts: .coreText(fallbacks: false))
         for (name, emoji) in [("family", "👩‍👩‍👧"), ("flag", "🇯🇵"), ("skin", "👍🏽"), ("tree", "🌳")] {
             // The emoji alone always worked; other text must not change its pixels.
-            let alone = try columns(renderer.png(from: text(emoji)).data)
+            var first = Data(), second = Data()
+            let fresh = try ContinuousClock().measure { first = try renderer.png(from: text(emoji)).data }
+            let cached = try ContinuousClock().measure { second = try renderer.png(from: text(emoji)).data }
+            print("Emoji \(name): first \(fresh), again \(cached)")
+            #expect(first == second)
+            let alone = try columns(first)
             let end = try #require(alone.lastIndex { $0.contains { $0 != 0 } })
             #expect(end > 20, "\(name) wasn't drawn")
             #expect(try alone != columns(boxes.png(from: text(emoji)).data), "\(name) is a box")
@@ -105,11 +110,13 @@ import Testing
     #if os(macOS)
     /// iOS always draws emoji this way; here the font's own images are there to compare with.
     @Test func redrawnEmojiMatchTheFont() throws {
+        #expect(VectorFontSet.system.prepared(for: "🌳") === VectorFontSet.system)
         let redrawn = VectorRenderer(fonts: .coreText(
             sansSerif: nil, serif: "Times New Roman", monospace: "Menlo", families: [], fallbacks: true, readFiles: true, redrawEmoji: true
         ))
         for (name, emoji) in [("family", "👩‍👩‍👧"), ("flag", "🇯🇵"), ("skin", "👍🏽"), ("tree", "🌳"), ("keycap", "1️⃣")] {
             let image = try redrawn.png(from: text("\(emoji) emoji")).data
+            #expect(redrawn.fonts.prepared(for: emoji) !== redrawn.fonts, "\(name) wasn't redrawn")
             Fixtures.save(image, as: "redrawn-\(name).png")
             let pixels = try columns(image).joined(), original = try columns(VectorRenderer().png(from: text("\(emoji) emoji")).data).joined()
             let difference = zip(pixels, original).reduce(0.0) { $0 + abs(Double($1.0) - Double($1.1)) } / Double(255 * original.count)
