@@ -19,7 +19,7 @@ fonts.
 Add the package to `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.3.0"),
+.package(url: "https://github.com/ThorFuchs/Swift-VectorKit.git", from: "0.4.0"),
 ```
 
 and the product `VectorKit` to your target. SwiftPM downloads the prebuilt

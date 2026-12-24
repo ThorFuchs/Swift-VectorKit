@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-12-24)
 
 `Package.swift` points at the bridge-v0.3.0 asset.
 
