@@ -9,7 +9,7 @@ authors:
 repository-code: https://github.com/ThorFuchs/Swift-VectorKit
 url: https://swiftpackageindex.com/ThorFuchs/Swift-VectorKit
 license: Apache-2.0
-version: 0.2.0
+version: 0.4.0
 keywords:
   - swift
   - svg
