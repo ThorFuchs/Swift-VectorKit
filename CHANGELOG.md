@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-These need a bridge release after bridge-v0.2.0.
+`Package.swift` points at the bridge-v0.3.0 asset.
 
 - Combined emoji, flags and skin tones are drawn next to other text. Before,
   such a label kept boxes for every character missing from its font. The bridge
