@@ -7,8 +7,8 @@ import PackageDescription
 // Apps resolve the release asset below. Contributors build it locally with
 // `Scripts/build-xcframework.sh`; a local build in Artifacts/ takes precedence.
 // `Scripts/set-bridge-release.py` updates the release and checksum.
-let bridgeRelease = "bridge-v0.2.0"
-let bridgeChecksum = "f5fed00b550efb9fd29021752826cb0790862b78182e4f1717ef3e9a5cf9e950"
+let bridgeRelease = "bridge-v0.3.0"
+let bridgeChecksum = "b9955f5e887fa1a8393aeaca764438a191062e34a9fb8f32b4ec8363c3436a9c"
 
 let localBridge = "Artifacts/CVectorKitBridge.xcframework"
 let bridge: Target = FileManager.default.fileExists(atPath: Context.packageDirectory + "/" + localBridge)
